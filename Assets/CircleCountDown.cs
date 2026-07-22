@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class CircleCountDown : MonoBehaviour
 {
@@ -8,14 +9,14 @@ public class CircleCountDown : MonoBehaviour
     public TextMeshProUGUI CountDownDisplay;
     
     // Flag to check if the player is currently in the trigger
-    private bool isPlayerInRange = false;
+    public bool isPlayerInRange = false;
 
     public void Start()
     {
         ResetCount();
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
@@ -24,7 +25,7 @@ public class CircleCountDown : MonoBehaviour
         }
     }
 
-    private void OnTriggerExit(Collider other)
+    private void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
@@ -34,11 +35,19 @@ public class CircleCountDown : MonoBehaviour
 
     public void Update()
     {
-        // Check for click and player presence
-        if (isPlayerInRange && Input.GetMouseButtonDown(0))
+        // Check if the mouse exists and the left button was clicked this frame
+        bool isLeftClicked = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+
+        // Check for click and player presence using our new variable
+        if (isPlayerInRange && isLeftClicked)
         {
             Debug.Log("Left mouse button was clicked!");
             CurrentCount++; // Add to timer
+            
+            // NEW: Clamp the count so it stays between 0 and MaxCountDown
+            CurrentCount = Mathf.Clamp(CurrentCount, 0, MaxCountDown+1);
+            
+            CountDownDisplay.text = Mathf.FloorToInt(CurrentCount).ToString();
         }
 
         // Count down over time

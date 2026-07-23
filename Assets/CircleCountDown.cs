@@ -12,16 +12,34 @@ public class CircleCountDown : MonoBehaviour
     
     [Header("Audio Settings")]
     public AudioClip clickSound;
-    // 1. NEW: A slot for the sound you want to play when letting go of the click
     public AudioClip releaseSound; 
     private AudioSource audioSource;
     
     private SpriteRenderer cursorSpriteRenderer; 
     public bool isPlayerInRange = false;
+    private SpriteRenderer thisSpriteRenderer; 
+    public Sprite[] ButtonSprite;
+
+    // 1. NEW: Variables to handle the UI text movement
+    [Header("UI Movement Settings")]
+    [Tooltip("How much the text moves when the button is pressed (usually negative Y).")]
+    public Vector2 textPressOffset = new Vector2(0f, -5f);
+    
+    private RectTransform textRectTransform;
+    private Vector2 originalTextPosition;
 
     public void Start()
     {
         audioSource = GetComponent<AudioSource>();
+        thisSpriteRenderer = this.gameObject.GetComponent<SpriteRenderer>();
+        
+        // Grab the RectTransform from your text and save its starting position
+        if (CountDownDisplay != null)
+        {
+            textRectTransform = CountDownDisplay.rectTransform;
+            originalTextPosition = textRectTransform.anchoredPosition;
+        }
+
         ResetCount();
     }
 
@@ -50,6 +68,13 @@ public class CircleCountDown : MonoBehaviour
                 cursorSpriteRenderer.sprite = CurSorSprite[0];
             }
             cursorSpriteRenderer = null;
+
+            // NEW: Reset the button and text position in case they drag the mouse out of the zone while clicking
+            thisSpriteRenderer.sprite = ButtonSprite[0];
+            if (textRectTransform != null)
+            {
+                textRectTransform.anchoredPosition = originalTextPosition;
+            }
         }
     }
 
@@ -64,7 +89,15 @@ public class CircleCountDown : MonoBehaviour
         {
             if (isLeftClicked && cursorSpriteRenderer != null)
             {
+                thisSpriteRenderer.sprite = ButtonSprite[1];
                 cursorSpriteRenderer.sprite = CurSorSprite[2];
+                
+                // 2. NEW: Push the text down when clicked
+                if (textRectTransform != null)
+                {
+                    textRectTransform.anchoredPosition = originalTextPosition + textPressOffset;
+                }
+
                 Debug.Log("Left mouse button was clicked!");
                 
                 if (clickSound != null)
@@ -77,9 +110,15 @@ public class CircleCountDown : MonoBehaviour
             }
             else if (isLeftReleased && cursorSpriteRenderer != null)
             {
+                thisSpriteRenderer.sprite = ButtonSprite[0];
                 cursorSpriteRenderer.sprite = CurSorSprite[1]; 
                 
-                // 2. NEW: Play the release sound effect when letting go
+                // 3. NEW: Pull the text back to its original position when released
+                if (textRectTransform != null)
+                {
+                    textRectTransform.anchoredPosition = originalTextPosition;
+                }
+                
                 if (releaseSound != null)
                 {
                     audioSource.PlayOneShot(releaseSound);

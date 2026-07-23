@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5552499304616946606
 Transform:
   m_ObjectHideFlags: 0
@@ -27,8 +27,8 @@ Transform:
   m_GameObject: {fileID: 4608481519158022750}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00000011921, y: -0.00000011921, z: 0}
-  m_LocalScale: {x: 0.055575024, y: 0.055575024, z: 0.055575024}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.983011, y: 0.983011, z: 0.983011}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -49,7 +49,7 @@ MonoBehaviour:
   movementScript: {fileID: 0}
   requiredShakes: 101
   mouseSpeedThreshold: 10.25
-  shakeIntensity: 0.5
+  shakeIntensity: 0.19
 --- !u!212 &8035496979405558056
 SpriteRenderer:
   serializedVersion: 2

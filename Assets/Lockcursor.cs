@@ -28,6 +28,9 @@ public class Lockcursor : MonoBehaviour
 
     void Start()
     {
+        GameObject player = GameObject.FindWithTag("Player");
+        trappedObject = player;
+        movementScript = player.GetComponent<CursorReu>();
         // 1. Disable the movement script immediately
         if (movementScript != null)
         {

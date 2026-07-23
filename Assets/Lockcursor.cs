@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(AudioSource))]
 public class Lockcursor : MonoBehaviour
 {
     [Header("Target Setup")]
@@ -18,8 +19,15 @@ public class Lockcursor : MonoBehaviour
     public float mouseSpeedThreshold = 5f; 
 
     [Header("Visual Shake")]
-    [Tooltip("How violently the trapped object shakes when you move the mouse.")]
+    [Tooltip("How far the trapped object jumps left/right and randomly up/down.")]
     public float shakeIntensity = 0.5f;
+
+    [Header("Sound")]
+    public AudioClip shakeLeft;
+    public AudioClip shakeRight;
+    public AudioClip breakfree;
+    
+    private AudioSource audioSource;
 
     private int currentShakes = 0;
     private int lastDirection = 0; // 1 for right, -1 for left
@@ -28,16 +36,17 @@ public class Lockcursor : MonoBehaviour
 
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
+
         GameObject player = GameObject.FindWithTag("Player");
         trappedObject = player;
         movementScript = player.GetComponent<CursorReu>();
-        // 1. Disable the movement script immediately
+        
         if (movementScript != null)
         {
             movementScript.enabled = false;
         }
 
-        // 2. Lock in the position so the object doesn't drift away while shaking
         if (trappedObject != null)
         {
             lockedPosition = trappedObject.transform.position;
@@ -51,39 +60,41 @@ public class Lockcursor : MonoBehaviour
         // Smoothly pull the trapped object back to the center after every shake
         trappedObject.transform.position = Vector3.Lerp(trappedObject.transform.position, lockedPosition, Time.deltaTime * 10f);
 
-        // Read how far the mouse moved horizontally this frame
         float deltaX = Mouse.current.delta.x.ReadValue();
 
-        // Moving right rapidly
         if (deltaX > mouseSpeedThreshold)
         {
-            // If the last movement was left, this is a change in direction (a shake)
-            if (lastDirection == -1) RegisterShake();
-            
+            if (lastDirection == -1) RegisterShake(1);
             lastDirection = 1;
         }
-        // Moving left rapidly
         else if (deltaX < -mouseSpeedThreshold)
         {
-            // If the last movement was right, this is a change in direction
-            if (lastDirection == 1) RegisterShake();
-            
+            if (lastDirection == 1) RegisterShake(-1);
             lastDirection = -1;
         }
     }
 
-    private void RegisterShake()
+    private void RegisterShake(int direction)
     {
         currentShakes++;
 
-        // Apply a random positional jitter to visually shake the object
-        Vector2 randomOffset = new Vector2(
-            Random.Range(-shakeIntensity, shakeIntensity), 
-            Random.Range(-shakeIntensity, shakeIntensity)
-        );
-        trappedObject.transform.position = lockedPosition + (Vector3)randomOffset;
+        if (direction == 1 && shakeRight != null)
+        {
+            audioSource.PlayOneShot(shakeRight);
+        }
+        else if (direction == -1 && shakeLeft != null)
+        {
+            audioSource.PlayOneShot(shakeLeft);
+        }
 
-        // Check if we hit the required amount to break out
+        // UPDATE: Shake strictly left or right based on direction, with random Y axis
+        Vector2 directionalOffset = new Vector2(
+            direction * shakeIntensity, // Move left (-1 * intensity) or right (1 * intensity)
+            Random.Range(-shakeIntensity, shakeIntensity) // Random up/down jitter
+        );
+        
+        trappedObject.transform.position = lockedPosition + (Vector3)directionalOffset;
+
         if (currentShakes >= requiredShakes)
         {
             BreakFree();
@@ -94,16 +105,18 @@ public class Lockcursor : MonoBehaviour
     {
         isTrapped = false;
 
-        // Re-enable the movement script
         if (movementScript != null)
         {
             movementScript.enabled = true;
         }
 
-        // Snap perfectly back to the original spot
         trappedObject.transform.position = lockedPosition;
 
-        // Destroy the cage itself so the player is free
+        if (breakfree != null)
+        {
+            AudioSource.PlayClipAtPoint(breakfree, Camera.main.transform.position);
+        }
+
         Destroy(gameObject);
     }
 }

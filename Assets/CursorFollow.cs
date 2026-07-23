@@ -4,33 +4,57 @@ using UnityEngine.InputSystem;
 public class FollowMousePhysics : MonoBehaviour
 {
     private Camera mainCamera;
-    private Rigidbody2D rb; // Use 'Rigidbody' instead if this is a 3D game
+    private Rigidbody2D rb;
+    private Vector2 targetPosition;
+    
+    // We add a boolean to track if the mouse moved this frame
+    private bool isMouseMoving; 
+
+    [Header("Heaviness Settings")]
+    [Tooltip("How hard the object tries to pull towards the mouse.")]
+    public float pullStrength = 1500f;
+    
+    [Tooltip("How hard the object is constantly pulled downward.")]
+    public float downwardForce = 800f; 
 
     void Start()
     {
         mainCamera = Camera.main; 
-        
-        // Grab the Rigidbody attached to this GameObject
         rb = GetComponent<Rigidbody2D>(); 
     }
 
-    // Notice we changed Update to FixedUpdate! 
-    // Anything dealing with physics should happen in FixedUpdate.
-    void FixedUpdate() 
+    void Update() 
     {
         if (Mouse.current == null) return;
 
-        Vector2 mousePos = Mouse.current.position.ReadValue();
+        // 1. Check how much the mouse moved this frame
+        Vector2 mouseDelta = Mouse.current.delta.ReadValue();
+        
+        // We use a small threshold (0.1) so tiny vibrations on your desk don't count as movement.
+        // sqrMagnitude is just a fast way to check distance in Unity.
+        isMouseMoving = mouseDelta.sqrMagnitude > 0.1f;
 
+        // 2. Read position as usual
+        Vector2 mousePos = Mouse.current.position.ReadValue();
         Vector3 screenPosWithZ = new Vector3(
             mousePos.x, 
             mousePos.y, 
             mainCamera.WorldToScreenPoint(transform.position).z
         );
 
-        Vector3 mouseWorldPosition = mainCamera.ScreenToWorldPoint(screenPosWithZ);
+        targetPosition = mainCamera.ScreenToWorldPoint(screenPosWithZ);
+    }
 
-        // Instead of transform.position, we tell the physics engine to move it
-        rb.MovePosition(mouseWorldPosition);
+    void FixedUpdate() 
+    {
+        // 1. Constant force pulling down (This ALWAYS happens)
+        rb.AddForce(Vector2.down * downwardForce * Time.fixedDeltaTime);
+
+        // 2. Force pulling toward the mouse (This ONLY happens if moving)
+        if (isMouseMoving)
+        {
+            Vector2 directionToMouse = targetPosition - rb.position;
+            rb.AddForce(directionToMouse * pullStrength * Time.fixedDeltaTime);
+        }
     }
 }

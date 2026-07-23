@@ -1,38 +1,27 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
-// ATTACH TO: the SAME GameObject as the original FollowMousePhysics.
-//
-// This does NOT modify CursorFollow.cs (FollowMousePhysics) at all.
-// It only reads/writes FollowMousePhysics's public fields
-// (downwardForce, enabled) from the outside, using GetComponent.
 public class StruggleTimerController : MonoBehaviour
 {
     [Header("References")]
     public FollowMousePhysics physicsCursorScript;
-
-    [Tooltip("The normal 'snap to mouse' cursor script. Gets RE-ENABLED once the struggle timer runs out.")]
     public CursorReu normalCursorScript;
-
     public SoundPlayer soundPlayer;
 
-    [Header("Struggle Timer")]
-    [Tooltip("Total duration (seconds) for the downward force to build up from normal to max.")]
-    public float struggleDuration = 30f;
-
-    [Tooltip("How many times heavier the downward force becomes by the end (e.g. 3 = 3x heavier).")]
+    [Header("Struggle Settings")]
     public float maxDownwardForceMultiplier = 3f;
+    public int requiredClicks = 5;
 
-    [Tooltip("How fast the mouse must move upward (per second) to count as 'fighting back'.")]
-    public float upwardResistThreshold = 3f;
-
-    [Tooltip("Extra seconds subtracted from the remaining timer per second the player successfully pulls upward.")]
-    public float timeReductionPerSecond = 2f;
-
+    private int currentClicks = 0;
     private float baseDownwardForce;
-    private float elapsedTime;
     private bool wasEnabledLastFrame;
+
     private bool isRunning;
+    private bool struggleFinished = false;
+    private bool isCursorOverButton = false; // <-- ใช้คอยจำว่า Cursor แตะปุ่มอยู่ไหม
+
+    public MiniGameController miniGameController;
 
     void Start()
     {
@@ -49,7 +38,6 @@ public class StruggleTimerController : MonoBehaviour
     {
         if (physicsCursorScript == null) return;
 
-        // Detect the moment the mini-game switches on (enabled goes false -> true)
         if (physicsCursorScript.enabled && !wasEnabledLastFrame)
         {
             StartStruggle();
@@ -58,54 +46,87 @@ public class StruggleTimerController : MonoBehaviour
 
         if (!isRunning) return;
 
-        float timeStep = Time.deltaTime;
-
-        if (Mouse.current != null && Time.deltaTime > 0f)
-        {
-            Vector2 mouseDelta = Mouse.current.delta.ReadValue();
-            float upwardSpeed = mouseDelta.y / Time.deltaTime; // pixels/sec, positive = moving up
-            if (upwardSpeed > upwardResistThreshold)
-            {
-                timeStep += timeReductionPerSecond * Time.deltaTime;
-            }
-        }
-
-        elapsedTime += timeStep;
-
-        float progress = struggleDuration > 0f ? Mathf.Clamp01(elapsedTime / struggleDuration) : 1f;
+        float progress = requiredClicks > 0 ? Mathf.Clamp01((float)currentClicks / requiredClicks) : 1f;
         physicsCursorScript.downwardForce = Mathf.Lerp(baseDownwardForce, baseDownwardForce * maxDownwardForceMultiplier, progress);
 
-        if (elapsedTime >= struggleDuration)
+        // เช็คแค่ว่ากดคลิกซ้าย + Physics Cursor กำลังแตะปุ่มอยู่ไหม
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
-            elapsedTime = struggleDuration;
-            FinishStruggle();
+            if (isCursorOverButton)
+            {
+                RegisterClick();
+            }
+            else
+            {
+                Debug.Log("คลิกไม่โดนปุ่ม (Physics Cursor อยู่คนละจุดกับปุ่ม)");
+            }
+        }
+    }
+
+    // --- เช็ค Physics Collision ตรงๆ ---
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        // เช็คว่าชนกับปุ่มกด (ตั้ง Tag ปุ่มเป็น "Button" หรือเช็คชื่อก็นำได้)
+        if (other.CompareTag("Button") || other.gameObject.name == "CircleCountDown")
+        {
+            isCursorOverButton = true;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Button") || other.gameObject.name == "CircleCountDown")
+        {
+            isCursorOverButton = false;
+        }
+    }
+
+    private void RegisterClick()
+    {
+        currentClicks++;
+        Debug.Log($"Struggle click {currentClicks}/{requiredClicks}");
+
+        if (currentClicks >= requiredClicks)
+        {
+            FinishRhythmGame();
         }
     }
 
     private void StartStruggle()
     {
-        isRunning = true;
-        elapsedTime = 0f;
-        // Capture whatever downwardForce is set to in the Inspector as the baseline
+        struggleFinished = false;
+        isRunning = false;
+        currentClicks = 0;
         baseDownwardForce = physicsCursorScript.downwardForce;
 
-        if (soundPlayer != null) soundPlayer.PlaySound(11);
-        else Debug.LogWarning("[StruggleTimerController] SoundPlayer not set - can't play start sound.");
+        if (soundPlayer != null)
+            StartCoroutine(WaitForLine11ThenStart());
+        else
+            isRunning = true;
     }
 
-    private void FinishStruggle()
+    private IEnumerator WaitForLine11ThenStart()
     {
+        soundPlayer.PlaySound(11);
+        AudioClip clip = (soundPlayer.sounds != null && soundPlayer.sounds.Length > 11) ? soundPlayer.sounds[11] : null;
+        if (clip != null) yield return new WaitForSeconds(clip.length);
+        isRunning = true;
+    }
+
+    public void FinishRhythmGame()
+    {
+        if (struggleFinished) return;
+
+        struggleFinished = true;
         isRunning = false;
 
         if (soundPlayer != null) soundPlayer.PlaySound(12);
-        else Debug.LogWarning("[StruggleTimerController] SoundPlayer not set - can't play end sound.");
 
-        // Restore baseline force in case this GameObject gets re-enabled later
         physicsCursorScript.downwardForce = baseDownwardForce;
 
         if (normalCursorScript != null) normalCursorScript.enabled = true;
-        else Debug.LogWarning("[StruggleTimerController] normalCursorScript not set - can't switch control back.");
-
         physicsCursorScript.enabled = false;
+
+        if (miniGameController != null) miniGameController.MiniGame1Completed();
     }
 }

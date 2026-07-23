@@ -7,10 +7,6 @@ public class CircleCountDown : MonoBehaviour
     public float MaxCountDown = 100f;
     public float CurrentCount;
     public TextMeshProUGUI CountDownDisplay;
-    public Sprite[] CurSorSprite;
-    
-    // 1. FIXED TYPO: Changed SpiteRenderer to SpriteRenderer
-    public SpriteRenderer playersprite; 
     
     // Flag to check if the player is currently in the trigger
     public bool isPlayerInRange = false;
@@ -25,8 +21,7 @@ public class CircleCountDown : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             isPlayerInRange = true;
-            // 2. FIXED ASSIGNMENT: Added .sprite 
-            playersprite.sprite = CurSorSprite[1]; 
+            // Add your effect here
         }
     }
 
@@ -35,35 +30,24 @@ public class CircleCountDown : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             isPlayerInRange = false;
-            // 2. FIXED ASSIGNMENT: Added .sprite 
-            playersprite.sprite = CurSorSprite[0]; 
         }
     }
 
     public void Update()
     {
-        if (Mouse.current == null) return;
+        // Check if the mouse exists and the left button was clicked this frame
+        bool isLeftClicked = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
 
-        bool isLeftClicked = Mouse.current.leftButton.wasPressedThisFrame;
-        // Check if they let go of the mouse so we can reset the visual
-        bool isLeftReleased = Mouse.current.leftButton.wasReleasedThisFrame;
-
-        if (isPlayerInRange)
+        // Check for click and player presence using our new variable
+        if (isPlayerInRange && isLeftClicked)
         {
-            if (isLeftClicked)
-            {
-                // 2. FIXED ASSIGNMENT: Added .sprite
-                playersprite.sprite = CurSorSprite[2];
-                Debug.Log("Left mouse button was clicked!");
-                
-                CurrentCount++; // Add to timer
-                CurrentCount = Mathf.Clamp(CurrentCount, 0, MaxCountDown + 1);
-            }
-            // 3. NEW: Revert the sprite back to normal when letting go of the click
-            else if (isLeftReleased) 
-            {
-                playersprite.sprite = CurSorSprite[1];
-            }
+            Debug.Log("Left mouse button was clicked!");
+            CurrentCount++; // Add to timer
+            
+            // NEW: Clamp the count so it stays between 0 and MaxCountDown
+            CurrentCount = Mathf.Clamp(CurrentCount, 0, MaxCountDown+1);
+            
+            CountDownDisplay.text = Mathf.FloorToInt(CurrentCount).ToString();
         }
 
         // Count down over time
@@ -76,7 +60,7 @@ public class CircleCountDown : MonoBehaviour
             CurrentCount = 0; // Prevent going negative
         }
 
-        // Display the number as a whole integer (Removed redundant text update from above)
+        // Display the number as a whole integer
         if (CountDownDisplay != null)
         {
             CountDownDisplay.text = Mathf.FloorToInt(CurrentCount).ToString();

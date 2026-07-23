@@ -1602,8 +1602,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44c9bc45914c47141825a0542d23b701, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  pullStrength: 200
-  downwardForce: 800
+  pullStrength: 623.9
+  downwardForce: 422
 --- !u!212 &1700423972
 SpriteRenderer:
   serializedVersion: 2
@@ -1676,7 +1676,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 8.74
+  m_LinearDamping: 2.03
   m_AngularDamping: 0.05
   m_GravityScale: 0
   m_Material: {fileID: 0}

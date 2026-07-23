@@ -20,13 +20,27 @@ public class CircleCountDown : MonoBehaviour
     private SpriteRenderer thisSpriteRenderer; 
     public Sprite[] ButtonSprite;
 
-    // 1. NEW: Variables to handle the UI text movement
     [Header("UI Movement Settings")]
     [Tooltip("How much the text moves when the button is pressed (usually negative Y).")]
     public Vector2 textPressOffset = new Vector2(0f, -5f);
     
     private RectTransform textRectTransform;
     private Vector2 originalTextPosition;
+
+    // --- UPDATED: Smooth Random Movement Variables ---
+    [Header("Button Movement Settings")]
+    public bool buttonmovement = false;
+    [Tooltip("How many clicks before the button moves to a new position?")]
+    public int clicksToMove = 5;
+    [Tooltip("The width and height of the square area the button can jump around in.")]
+    public Vector2 movementAreaSize = new Vector2(5f, 5f);
+    [Tooltip("How fast the button smoothly moves to its new position.")]
+    public float moveSpeed = 10f;
+    
+    private int clickCounter = 0;
+    private Vector3 originalButtonPosition;
+    private Vector3 targetPosition; // NEW: Keeps track of where the button is trying to go
+    private bool lastButtonMovementState;
 
     public void Start()
     {
@@ -39,6 +53,11 @@ public class CircleCountDown : MonoBehaviour
             textRectTransform = CountDownDisplay.rectTransform;
             originalTextPosition = textRectTransform.anchoredPosition;
         }
+
+        // Save the original position of the button so it can return to the middle
+        originalButtonPosition = transform.position;
+        targetPosition = originalButtonPosition; // Initialize target to starting point
+        lastButtonMovementState = buttonmovement;
 
         ResetCount();
     }
@@ -69,7 +88,7 @@ public class CircleCountDown : MonoBehaviour
             }
             cursorSpriteRenderer = null;
 
-            // NEW: Reset the button and text position in case they drag the mouse out of the zone while clicking
+            // Reset the button and text position in case they drag the mouse out of the zone while clicking
             thisSpriteRenderer.sprite = ButtonSprite[0];
             if (textRectTransform != null)
             {
@@ -80,6 +99,25 @@ public class CircleCountDown : MonoBehaviour
 
     public void Update()
     {
+        // --- NEW: Smoothly move the button towards the target position every frame ---
+        if (transform.position != targetPosition)
+        {
+            // Vector3.Lerp creates a nice ease-out smoothing effect
+            transform.position = Vector3.Lerp(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+        }
+
+        // Check if the buttonmovement boolean was toggled off this frame
+        if (buttonmovement != lastButtonMovementState)
+        {
+            if (!buttonmovement)
+            {
+                // Set the target back to the middle (original position) so it moves back smoothly
+                targetPosition = originalButtonPosition;
+                clickCounter = 0;
+            }
+            lastButtonMovementState = buttonmovement;
+        }
+
         if (Mouse.current == null) return;
 
         bool isLeftClicked = Mouse.current.leftButton.wasPressedThisFrame;
@@ -92,14 +130,12 @@ public class CircleCountDown : MonoBehaviour
                 thisSpriteRenderer.sprite = ButtonSprite[1];
                 cursorSpriteRenderer.sprite = CurSorSprite[2];
                 
-                // 2. NEW: Push the text down when clicked
+                // Push the text down when clicked
                 if (textRectTransform != null)
                 {
                     textRectTransform.anchoredPosition = originalTextPosition + textPressOffset;
                 }
 
-                Debug.Log("Left mouse button was clicked!");
-                
                 if (clickSound != null)
                 {
                     audioSource.PlayOneShot(clickSound);
@@ -107,13 +143,30 @@ public class CircleCountDown : MonoBehaviour
                 
                 CurrentCount++; 
                 CurrentCount = Mathf.Clamp(CurrentCount, 0, MaxCountDown + 1);
+
+                // --- UPDATED: Update the target position instead of teleporting ---
+                if (buttonmovement)
+                {
+                    clickCounter++;
+                    if (clickCounter >= clicksToMove)
+                    {
+                        clickCounter = 0; // Reset counter
+                        
+                        // Calculate a random X and Y within the boundaries of the square
+                        float randomX = originalButtonPosition.x + Random.Range(-movementAreaSize.x / 2f, movementAreaSize.x / 2f);
+                        float randomY = originalButtonPosition.y + Random.Range(-movementAreaSize.y / 2f, movementAreaSize.y / 2f);
+                        
+                        // Set the new target position for the button to smoothly travel towards
+                        targetPosition = new Vector3(randomX, randomY, originalButtonPosition.z);
+                    }
+                }
             }
             else if (isLeftReleased && cursorSpriteRenderer != null)
             {
                 thisSpriteRenderer.sprite = ButtonSprite[0];
                 cursorSpriteRenderer.sprite = CurSorSprite[1]; 
                 
-                // 3. NEW: Pull the text back to its original position when released
+                // Pull the text back to its original position when released
                 if (textRectTransform != null)
                 {
                     textRectTransform.anchoredPosition = originalTextPosition;
@@ -144,5 +197,14 @@ public class CircleCountDown : MonoBehaviour
     public void ResetCount()
     {
         CurrentCount = MaxCountDown;
+    }
+
+    // Draws a visual box in the Scene View to help you size the area
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        // Draw the square around the original position if playing, or current position if in editor
+        Vector3 center = Application.isPlaying ? originalButtonPosition : transform.position;
+        Gizmos.DrawWireCube(center, new Vector3(movementAreaSize.x, movementAreaSize.y, 0f));
     }
 }

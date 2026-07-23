@@ -663,6 +663,10 @@ MonoBehaviour:
   - {fileID: 5743861009054258272, guid: 0edf7d6859651a0498df757f4be67a8b, type: 3}
   - {fileID: -1672651792191883336, guid: 8d631071a2c9b114ab6a59095769c067, type: 3}
   textPressOffset: {x: 0, y: -2}
+  buttonmovement: 0
+  clicksToMove: 3
+  movementAreaSize: {x: 11, y: 6}
+  moveSpeed: 10
 --- !u!58 &716212677
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1436,7 +1440,7 @@ MonoBehaviour:
   m_text: 100
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1647,7 +1651,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3783344954551525544, guid: d5cd342d3e5ecca40be9c16880be1426, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

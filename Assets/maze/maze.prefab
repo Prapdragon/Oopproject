@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6513021384744586593}
   - component: {fileID: 3483843376914059052}
   - component: {fileID: 1987049452328681124}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (114)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -149,7 +149,7 @@ GameObject:
   - component: {fileID: 8347247529732052488}
   - component: {fileID: 6368168849696801544}
   - component: {fileID: 7166989842285381370}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (168)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -287,7 +287,7 @@ GameObject:
   - component: {fileID: 1099096399763517745}
   - component: {fileID: 2479884392560101889}
   - component: {fileID: 5183616370289577834}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (150)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -425,7 +425,7 @@ GameObject:
   - component: {fileID: 5887153451143779671}
   - component: {fileID: 5207123680961253432}
   - component: {fileID: 8229963720276631066}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (156)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -563,7 +563,7 @@ GameObject:
   - component: {fileID: 670969882055370569}
   - component: {fileID: 8405896389905192340}
   - component: {fileID: 301024100939961136}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (138)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -701,7 +701,7 @@ GameObject:
   - component: {fileID: 8733322535983768988}
   - component: {fileID: 1731670145274864738}
   - component: {fileID: 7739810068181895627}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -839,7 +839,7 @@ GameObject:
   - component: {fileID: 8654897957499449764}
   - component: {fileID: 7772633021292600714}
   - component: {fileID: 2442595594771848521}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (110)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -977,7 +977,7 @@ GameObject:
   - component: {fileID: 5197475652687104843}
   - component: {fileID: 8521841144443129571}
   - component: {fileID: 546060373832683246}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (127)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1115,7 +1115,7 @@ GameObject:
   - component: {fileID: 5895220786541540509}
   - component: {fileID: 1805488526277474010}
   - component: {fileID: 9155514069298922153}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (147)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1253,7 +1253,7 @@ GameObject:
   - component: {fileID: 51793203803348979}
   - component: {fileID: 4472767856612609655}
   - component: {fileID: 4097015584350720216}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (89)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1391,7 +1391,7 @@ GameObject:
   - component: {fileID: 6675750370773180961}
   - component: {fileID: 6052770308287447867}
   - component: {fileID: 3525330611841621653}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (26)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1529,7 +1529,7 @@ GameObject:
   - component: {fileID: 7651329328509472438}
   - component: {fileID: 1756611348334664246}
   - component: {fileID: 8971355641936607540}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (78)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1667,7 +1667,7 @@ GameObject:
   - component: {fileID: 2979643066112581901}
   - component: {fileID: 350652469994085369}
   - component: {fileID: 3327867856834144814}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (176)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1805,7 +1805,7 @@ GameObject:
   - component: {fileID: 4260533864739334166}
   - component: {fileID: 6844449523026578445}
   - component: {fileID: 6892886436653416330}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (160)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1943,7 +1943,7 @@ GameObject:
   - component: {fileID: 1645340795634420863}
   - component: {fileID: 3173487024929757978}
   - component: {fileID: 1851810321684547728}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (100)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2081,7 +2081,7 @@ GameObject:
   - component: {fileID: 3619928445525360236}
   - component: {fileID: 7889047494808444288}
   - component: {fileID: 6798698500385176698}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (129)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2219,7 +2219,7 @@ GameObject:
   - component: {fileID: 6839227475266561669}
   - component: {fileID: 3392345906193707245}
   - component: {fileID: 4980316665088379766}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (18)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2357,7 +2357,7 @@ GameObject:
   - component: {fileID: 2438736752065422054}
   - component: {fileID: 1184618538572036786}
   - component: {fileID: 3586118415856008446}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (115)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2495,7 +2495,7 @@ GameObject:
   - component: {fileID: 6239864963757486294}
   - component: {fileID: 8009099214226719575}
   - component: {fileID: 3996297740804294823}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (187)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2633,7 +2633,7 @@ GameObject:
   - component: {fileID: 4013928767805799870}
   - component: {fileID: 1384621271732597307}
   - component: {fileID: 9188726758868716750}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (175)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2771,7 +2771,7 @@ GameObject:
   - component: {fileID: 5792458853992578762}
   - component: {fileID: 5337815499149862525}
   - component: {fileID: 1789882712721596518}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (161)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2909,7 +2909,7 @@ GameObject:
   - component: {fileID: 5218455289130481423}
   - component: {fileID: 1290401374848291266}
   - component: {fileID: 4041929851464941770}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (65)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3047,7 +3047,7 @@ GameObject:
   - component: {fileID: 7452610085201339286}
   - component: {fileID: 6215284184908736363}
   - component: {fileID: 4868898757383877032}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (106)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3185,7 +3185,7 @@ GameObject:
   - component: {fileID: 5098625860412865631}
   - component: {fileID: 6873218060403581388}
   - component: {fileID: 3676771184097915986}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (49)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3323,7 +3323,7 @@ GameObject:
   - component: {fileID: 278988037393935001}
   - component: {fileID: 4302052026255384173}
   - component: {fileID: 3803029876351898022}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (41)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3461,7 +3461,7 @@ GameObject:
   - component: {fileID: 3209149707374042986}
   - component: {fileID: 1874641736952015357}
   - component: {fileID: 6470664234302755274}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (163)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3588,6 +3588,37 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &1532936637650261656
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5097580131218450831}
+  m_Layer: 0
+  m_Name: SpawnPoint_3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5097580131218450831
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1532936637650261656}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5.88, y: 3.51, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6173820418564606228}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1586022961101908697
 GameObject:
   m_ObjectHideFlags: 0
@@ -3599,7 +3630,7 @@ GameObject:
   - component: {fileID: 8579634334906152011}
   - component: {fileID: 83705907702612362}
   - component: {fileID: 3317110650024556073}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (75)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3737,7 +3768,7 @@ GameObject:
   - component: {fileID: 1632436445971239682}
   - component: {fileID: 8488452713309427932}
   - component: {fileID: 8623745487870358368}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (84)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3875,7 +3906,7 @@ GameObject:
   - component: {fileID: 1747064323922036872}
   - component: {fileID: 5656504274518664488}
   - component: {fileID: 9184103648950931253}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (37)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4013,7 +4044,7 @@ GameObject:
   - component: {fileID: 3757910668437455292}
   - component: {fileID: 155058174775881759}
   - component: {fileID: 2419281644433618489}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (102)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4151,7 +4182,7 @@ GameObject:
   - component: {fileID: 3251877827611032830}
   - component: {fileID: 7409933561625976080}
   - component: {fileID: 4544422075425342044}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (21)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4289,7 +4320,7 @@ GameObject:
   - component: {fileID: 6327126102437242853}
   - component: {fileID: 986070698178295963}
   - component: {fileID: 8971706044060571622}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (50)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4427,7 +4458,7 @@ GameObject:
   - component: {fileID: 426687715767483892}
   - component: {fileID: 6234373666178524795}
   - component: {fileID: 2530580029609970923}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (22)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4565,7 +4596,7 @@ GameObject:
   - component: {fileID: 1722275013518337322}
   - component: {fileID: 221498850530867339}
   - component: {fileID: 5924476730440119467}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (97)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4703,7 +4734,7 @@ GameObject:
   - component: {fileID: 502818621069277815}
   - component: {fileID: 2598325281422030752}
   - component: {fileID: 7370997977629265831}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (133)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4841,7 +4872,7 @@ GameObject:
   - component: {fileID: 765810168338033992}
   - component: {fileID: 231923593706726732}
   - component: {fileID: 1650024866169204390}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (47)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4979,7 +5010,7 @@ GameObject:
   - component: {fileID: 1842617938278624058}
   - component: {fileID: 5139976941040835547}
   - component: {fileID: 554938220031567721}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (40)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5117,7 +5148,7 @@ GameObject:
   - component: {fileID: 4865141956703501935}
   - component: {fileID: 5033615229039090559}
   - component: {fileID: 5664948535212209495}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (130)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5255,7 +5286,7 @@ GameObject:
   - component: {fileID: 375203825201645567}
   - component: {fileID: 9066684336945054734}
   - component: {fileID: 6398591914248439144}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5393,7 +5424,7 @@ GameObject:
   - component: {fileID: 8330463369668650760}
   - component: {fileID: 2027166815818634594}
   - component: {fileID: 2945490654187517591}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (38)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5531,7 +5562,7 @@ GameObject:
   - component: {fileID: 8310769960963598194}
   - component: {fileID: 5203041003836405452}
   - component: {fileID: 4374340957700994175}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (55)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5669,7 +5700,7 @@ GameObject:
   - component: {fileID: 7087984262432665882}
   - component: {fileID: 4964643073030805486}
   - component: {fileID: 4208800613613542637}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (99)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5807,7 +5838,7 @@ GameObject:
   - component: {fileID: 7604375911979540600}
   - component: {fileID: 1126943035588762461}
   - component: {fileID: 9088966598609424747}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (167)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5945,7 +5976,7 @@ GameObject:
   - component: {fileID: 6259015984966619982}
   - component: {fileID: 8807629901256923014}
   - component: {fileID: 5512764572822899670}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6083,7 +6114,7 @@ GameObject:
   - component: {fileID: 273037557720967694}
   - component: {fileID: 3021836328417055343}
   - component: {fileID: 1081730850291323790}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (43)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6221,7 +6252,7 @@ GameObject:
   - component: {fileID: 9111694916801153462}
   - component: {fileID: 5242958420690720827}
   - component: {fileID: 6489529731040110054}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (48)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6359,7 +6390,7 @@ GameObject:
   - component: {fileID: 3499898291137798947}
   - component: {fileID: 6913209768739723951}
   - component: {fileID: 745874093609668634}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (83)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6497,7 +6528,7 @@ GameObject:
   - component: {fileID: 4182344066010024237}
   - component: {fileID: 589619894168871894}
   - component: {fileID: 1714661547039388834}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (184)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6635,7 +6666,7 @@ GameObject:
   - component: {fileID: 1190242973641406058}
   - component: {fileID: 4431631146886287958}
   - component: {fileID: 7582689247611280217}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (125)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6773,7 +6804,7 @@ GameObject:
   - component: {fileID: 4053634215489241491}
   - component: {fileID: 8955976412498304469}
   - component: {fileID: 1763618486106565806}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (92)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6911,7 +6942,7 @@ GameObject:
   - component: {fileID: 8641823353514655133}
   - component: {fileID: 4204224299108493963}
   - component: {fileID: 4106284019716781976}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (85)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7038,6 +7069,37 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &2490654085069136365
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 689753233835388741}
+  m_Layer: 0
+  m_Name: SpawnPoint_4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &689753233835388741
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2490654085069136365}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5.81, y: -3.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6173820418564606228}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2504853144175807989
 GameObject:
   m_ObjectHideFlags: 0
@@ -7049,7 +7111,7 @@ GameObject:
   - component: {fileID: 2888134783878597779}
   - component: {fileID: 739754058919733245}
   - component: {fileID: 2500390185769617265}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (104)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7187,7 +7249,7 @@ GameObject:
   - component: {fileID: 2409293800135604898}
   - component: {fileID: 4809615487490866812}
   - component: {fileID: 8291527526498119600}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7325,7 +7387,7 @@ GameObject:
   - component: {fileID: 4969862566645837273}
   - component: {fileID: 6785502762819739165}
   - component: {fileID: 5750918222927900898}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (28)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7463,7 +7525,7 @@ GameObject:
   - component: {fileID: 618505360415035606}
   - component: {fileID: 7646200553366739642}
   - component: {fileID: 8834982125270972107}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (96)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7601,7 +7663,7 @@ GameObject:
   - component: {fileID: 6075160820748833540}
   - component: {fileID: 4178209050311367740}
   - component: {fileID: 3401441897276915059}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (120)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7739,7 +7801,7 @@ GameObject:
   - component: {fileID: 4048334312108546132}
   - component: {fileID: 1141983582859973037}
   - component: {fileID: 8053761092374020958}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (108)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7877,7 +7939,7 @@ GameObject:
   - component: {fileID: 2183383021232999856}
   - component: {fileID: 4396234778815008127}
   - component: {fileID: 5562792188770229726}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (70)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8013,6 +8075,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6173820418564606228}
+  - component: {fileID: -3598376301280630082}
   m_Layer: 0
   m_Name: maze
   m_TagString: Untagged
@@ -8033,6 +8096,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 3698283335481775033}
+  - {fileID: 7495402689309392170}
+  - {fileID: 5097580131218450831}
+  - {fileID: 689753233835388741}
   - {fileID: 2409293800135604898}
   - {fileID: 5916117216007013919}
   - {fileID: 51793203803348979}
@@ -8228,6 +8295,45 @@ Transform:
   - {fileID: 4368166839947933328}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-3598376301280630082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2777542386397749000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32dd2cd04ef85a74eba7d2acf69cd0c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectSlider
+  slideDuration: 1
+  slideCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  slideOnEnable: 1
+  enableTargetPosition: {x: 0, y: 0, z: 0}
 --- !u!1 &2789880059135040803
 GameObject:
   m_ObjectHideFlags: 0
@@ -8239,7 +8345,7 @@ GameObject:
   - component: {fileID: 3075587989691292089}
   - component: {fileID: 6522586741180413411}
   - component: {fileID: 7187074276015365158}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (105)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8377,7 +8483,7 @@ GameObject:
   - component: {fileID: 7474239521386412399}
   - component: {fileID: 7652398986777497774}
   - component: {fileID: 4564318474595681980}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (182)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8515,7 +8621,7 @@ GameObject:
   - component: {fileID: 6706465351458717461}
   - component: {fileID: 7070881656492218773}
   - component: {fileID: 315517669779896296}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (67)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8653,7 +8759,7 @@ GameObject:
   - component: {fileID: 4492802161600314612}
   - component: {fileID: 4021328081951809447}
   - component: {fileID: 6466806905079827905}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (32)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8791,7 +8897,7 @@ GameObject:
   - component: {fileID: 4092966483211829175}
   - component: {fileID: 3794780600108984170}
   - component: {fileID: 8578345175048976429}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (88)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8929,7 +9035,7 @@ GameObject:
   - component: {fileID: 8057362001326973664}
   - component: {fileID: 7544473142384826341}
   - component: {fileID: 2801448579075820733}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (113)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9067,7 +9173,7 @@ GameObject:
   - component: {fileID: 6764917524225691011}
   - component: {fileID: 1248175502700334119}
   - component: {fileID: 9006009050029910538}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (142)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9205,7 +9311,7 @@ GameObject:
   - component: {fileID: 3289608152294883405}
   - component: {fileID: 1920498417111809699}
   - component: {fileID: 206518010596040055}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (121)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9343,7 +9449,7 @@ GameObject:
   - component: {fileID: 6534418360783116437}
   - component: {fileID: 1780961759132344508}
   - component: {fileID: 2231364028084246201}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (72)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9481,7 +9587,7 @@ GameObject:
   - component: {fileID: 8871117842583446035}
   - component: {fileID: 103687188166136952}
   - component: {fileID: 6751009623395849892}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (68)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9619,7 +9725,7 @@ GameObject:
   - component: {fileID: 667621896753437847}
   - component: {fileID: 5422074576432800338}
   - component: {fileID: 492231263371133840}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (58)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9757,7 +9863,7 @@ GameObject:
   - component: {fileID: 4594038922544727640}
   - component: {fileID: 2325030105950422293}
   - component: {fileID: 2325828300173588690}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (86)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9895,7 +10001,7 @@ GameObject:
   - component: {fileID: 2095907076112139400}
   - component: {fileID: 9064729256806455869}
   - component: {fileID: 5004451766637473407}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (164)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10033,7 +10139,7 @@ GameObject:
   - component: {fileID: 2481835613430661854}
   - component: {fileID: 7307844338621018172}
   - component: {fileID: 4431956791783471204}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (192)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10171,7 +10277,7 @@ GameObject:
   - component: {fileID: 5331335436930262796}
   - component: {fileID: 6739246242871610789}
   - component: {fileID: 6072481681417310761}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (111)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10309,7 +10415,7 @@ GameObject:
   - component: {fileID: 3587659165106469112}
   - component: {fileID: 9075156156049431340}
   - component: {fileID: 7843535047743958858}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (30)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10447,7 +10553,7 @@ GameObject:
   - component: {fileID: 6119498581849955598}
   - component: {fileID: 5203251058522014311}
   - component: {fileID: 4513637041004860942}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (183)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10585,7 +10691,7 @@ GameObject:
   - component: {fileID: 1958479667153703517}
   - component: {fileID: 7534792692916778017}
   - component: {fileID: 688456535768731524}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (53)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10723,7 +10829,7 @@ GameObject:
   - component: {fileID: 2354312013442272149}
   - component: {fileID: 6735562544013108540}
   - component: {fileID: 4588199219656953698}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (19)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10861,7 +10967,7 @@ GameObject:
   - component: {fileID: 8461202776533070563}
   - component: {fileID: 1730759403931427498}
   - component: {fileID: 1359996474165137220}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (144)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10999,7 +11105,7 @@ GameObject:
   - component: {fileID: 3942517158932491658}
   - component: {fileID: 2667861486139416182}
   - component: {fileID: 9002624127438699800}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (54)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11137,7 +11243,7 @@ GameObject:
   - component: {fileID: 2030852053239905393}
   - component: {fileID: 8683375807983900429}
   - component: {fileID: 1340883677988110223}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (14)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11275,7 +11381,7 @@ GameObject:
   - component: {fileID: 555558051483114863}
   - component: {fileID: 4426643562842244930}
   - component: {fileID: 6632792875694390833}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (191)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11413,7 +11519,7 @@ GameObject:
   - component: {fileID: 8616600744926039899}
   - component: {fileID: 5820302310104427729}
   - component: {fileID: 5362773499628923924}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (154)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11551,7 +11657,7 @@ GameObject:
   - component: {fileID: 7876684016165653595}
   - component: {fileID: 5029135806200899024}
   - component: {fileID: 6251123664692986509}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (56)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11689,7 +11795,7 @@ GameObject:
   - component: {fileID: 5958548112213151883}
   - component: {fileID: 4883668594703430907}
   - component: {fileID: 1617724690524537861}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11827,7 +11933,7 @@ GameObject:
   - component: {fileID: 2350440151249546045}
   - component: {fileID: 3442800376956399413}
   - component: {fileID: 7987900103268132023}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (15)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11965,7 +12071,7 @@ GameObject:
   - component: {fileID: 1059851068108482390}
   - component: {fileID: 3257996608497942620}
   - component: {fileID: 4946314155277328209}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (159)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12103,7 +12209,7 @@ GameObject:
   - component: {fileID: 171369324059858984}
   - component: {fileID: 5365772411149987321}
   - component: {fileID: 3805668824029368523}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (66)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12241,7 +12347,7 @@ GameObject:
   - component: {fileID: 5305150311961863766}
   - component: {fileID: 1789946374840859256}
   - component: {fileID: 4303368575135095644}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (51)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12379,7 +12485,7 @@ GameObject:
   - component: {fileID: 7646526972482247615}
   - component: {fileID: 3745386773351366517}
   - component: {fileID: 2975598402981279438}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (172)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12517,7 +12623,7 @@ GameObject:
   - component: {fileID: 5223688429378156145}
   - component: {fileID: 3485975515796449002}
   - component: {fileID: 2351477815650373190}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (165)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12655,7 +12761,7 @@ GameObject:
   - component: {fileID: 6916360361559731637}
   - component: {fileID: 2751740729143682446}
   - component: {fileID: 2533094264251808667}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (128)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12793,7 +12899,7 @@ GameObject:
   - component: {fileID: 5725255781978442346}
   - component: {fileID: 152308661714441545}
   - component: {fileID: 5990044113703102902}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12931,7 +13037,7 @@ GameObject:
   - component: {fileID: 7143938795319718305}
   - component: {fileID: 1690271509398847846}
   - component: {fileID: 4231378063304398305}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (46)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13069,7 +13175,7 @@ GameObject:
   - component: {fileID: 4494309724513575060}
   - component: {fileID: 4796670282305946497}
   - component: {fileID: 8134797967318988462}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (152)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13207,7 +13313,7 @@ GameObject:
   - component: {fileID: 5852832662329199268}
   - component: {fileID: 2906617884115385249}
   - component: {fileID: 5395086735768959896}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (90)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13345,7 +13451,7 @@ GameObject:
   - component: {fileID: 4738499954088700382}
   - component: {fileID: 6965125183084365173}
   - component: {fileID: 6092468199631339354}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (63)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13483,7 +13589,7 @@ GameObject:
   - component: {fileID: 644314234308156570}
   - component: {fileID: 8429618577851578583}
   - component: {fileID: 4328545496582701222}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (52)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13621,7 +13727,7 @@ GameObject:
   - component: {fileID: 5028172356782348747}
   - component: {fileID: 8994175404121398335}
   - component: {fileID: 200916232098377900}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (109)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13759,7 +13865,7 @@ GameObject:
   - component: {fileID: 6313211673065091336}
   - component: {fileID: 1906225695588519056}
   - component: {fileID: 1738602114545295316}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (180)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13897,7 +14003,7 @@ GameObject:
   - component: {fileID: 431829365425075068}
   - component: {fileID: 7787620534688975907}
   - component: {fileID: 7778340329622441152}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (178)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14035,7 +14141,7 @@ GameObject:
   - component: {fileID: 1212849850378494942}
   - component: {fileID: 2211225325050705851}
   - component: {fileID: 457610104933822001}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (103)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14173,7 +14279,7 @@ GameObject:
   - component: {fileID: 5662545723172281888}
   - component: {fileID: 1065789321261515717}
   - component: {fileID: 5690568853970900888}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (73)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14311,7 +14417,7 @@ GameObject:
   - component: {fileID: 6864819323245298173}
   - component: {fileID: 5194333330732839818}
   - component: {fileID: 5013934077161876188}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (119)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14449,7 +14555,7 @@ GameObject:
   - component: {fileID: 4773838738332041911}
   - component: {fileID: 1726334053368832391}
   - component: {fileID: 873440073865374800}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (31)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14587,7 +14693,7 @@ GameObject:
   - component: {fileID: 86477510817241990}
   - component: {fileID: 5696917988103477723}
   - component: {fileID: 1985444122719178869}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (162)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14725,7 +14831,7 @@ GameObject:
   - component: {fileID: 6224723786426432990}
   - component: {fileID: 5225553807609776988}
   - component: {fileID: 4192479583811163822}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (61)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14863,7 +14969,7 @@ GameObject:
   - component: {fileID: 5944548972061824354}
   - component: {fileID: 1445000013289584691}
   - component: {fileID: 316979816262055197}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (140)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15001,7 +15107,7 @@ GameObject:
   - component: {fileID: 5460352091424165990}
   - component: {fileID: 2310204551429792737}
   - component: {fileID: 6721774257658451197}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (29)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15139,7 +15245,7 @@ GameObject:
   - component: {fileID: 4499684811219728844}
   - component: {fileID: 3936831443082042875}
   - component: {fileID: 8618034045726349803}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (189)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15277,7 +15383,7 @@ GameObject:
   - component: {fileID: 6608395627727689554}
   - component: {fileID: 1925978474574083045}
   - component: {fileID: 1165579287370605567}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (141)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15415,7 +15521,7 @@ GameObject:
   - component: {fileID: 4569476158330844078}
   - component: {fileID: 1850682329392561441}
   - component: {fileID: 2044293216586299839}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (155)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15553,7 +15659,7 @@ GameObject:
   - component: {fileID: 6888720360532807166}
   - component: {fileID: 5800600024793521781}
   - component: {fileID: 5462522333151937380}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (151)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15691,7 +15797,7 @@ GameObject:
   - component: {fileID: 8449120252784957611}
   - component: {fileID: 6569361592321018277}
   - component: {fileID: 1201682429934776947}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (107)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15829,7 +15935,7 @@ GameObject:
   - component: {fileID: 6619831914348978529}
   - component: {fileID: 7192136806948151538}
   - component: {fileID: 3147796839874305841}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (145)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15967,7 +16073,7 @@ GameObject:
   - component: {fileID: 5814759489847395589}
   - component: {fileID: 8704099645046116514}
   - component: {fileID: 686694484264258406}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (81)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16105,7 +16211,7 @@ GameObject:
   - component: {fileID: 4341047741083093376}
   - component: {fileID: 4865815589959513872}
   - component: {fileID: 8761409062681696420}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (169)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16243,7 +16349,7 @@ GameObject:
   - component: {fileID: 406331540392791781}
   - component: {fileID: 4040470448544422649}
   - component: {fileID: 3165353518313286335}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (80)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16381,7 +16487,7 @@ GameObject:
   - component: {fileID: 1465070808055351222}
   - component: {fileID: 1034828423926635481}
   - component: {fileID: 3506540956729986943}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (39)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16519,7 +16625,7 @@ GameObject:
   - component: {fileID: 4286218629717557511}
   - component: {fileID: 648239212280701392}
   - component: {fileID: 8019810842114245039}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (117)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16657,7 +16763,7 @@ GameObject:
   - component: {fileID: 6114602002208207928}
   - component: {fileID: 1738795850256166130}
   - component: {fileID: 8130420736292734531}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (112)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16795,7 +16901,7 @@ GameObject:
   - component: {fileID: 2891707839616351388}
   - component: {fileID: 2778507392777933062}
   - component: {fileID: 799074719934185563}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (149)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16933,7 +17039,7 @@ GameObject:
   - component: {fileID: 4834576874633940348}
   - component: {fileID: 1302915936000351028}
   - component: {fileID: 8999681481444744301}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (59)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17071,7 +17177,7 @@ GameObject:
   - component: {fileID: 2000535431189080539}
   - component: {fileID: 3879071118710234331}
   - component: {fileID: 6364258941005909097}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (136)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17209,7 +17315,7 @@ GameObject:
   - component: {fileID: 607474947923929565}
   - component: {fileID: 6166910027558327039}
   - component: {fileID: 7711939763292300902}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (36)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17347,7 +17453,7 @@ GameObject:
   - component: {fileID: 1089981591567260988}
   - component: {fileID: 5260778954528530925}
   - component: {fileID: 1624002288917634986}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (143)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17485,7 +17591,7 @@ GameObject:
   - component: {fileID: 637709899051631450}
   - component: {fileID: 8230582791554374014}
   - component: {fileID: 4997068352136437522}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (34)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17623,7 +17729,7 @@ GameObject:
   - component: {fileID: 3643829594952579999}
   - component: {fileID: 2947196762761688461}
   - component: {fileID: 460190807112996489}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (137)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17761,7 +17867,7 @@ GameObject:
   - component: {fileID: 1279456276414818972}
   - component: {fileID: 3941825348883042268}
   - component: {fileID: 4270667658151589349}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (173)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17899,7 +18005,7 @@ GameObject:
   - component: {fileID: 574944704026341743}
   - component: {fileID: 3292362467938829000}
   - component: {fileID: 6778574528474330938}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (64)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18037,7 +18143,7 @@ GameObject:
   - component: {fileID: 5535926567740464920}
   - component: {fileID: 6493629357303014437}
   - component: {fileID: 4171479361863267291}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18175,7 +18281,7 @@ GameObject:
   - component: {fileID: 1041052035669767877}
   - component: {fileID: 788800869056165402}
   - component: {fileID: 1445172181802694955}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (24)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18313,7 +18419,7 @@ GameObject:
   - component: {fileID: 7643920642042411095}
   - component: {fileID: 1850568772659089300}
   - component: {fileID: 4168061864388205891}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (185)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18451,7 +18557,7 @@ GameObject:
   - component: {fileID: 7863143032290385473}
   - component: {fileID: 7383981060219067925}
   - component: {fileID: 7813533958301911014}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (74)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18589,7 +18695,7 @@ GameObject:
   - component: {fileID: 6219144038895626799}
   - component: {fileID: 313920961795111159}
   - component: {fileID: 4000021308445763362}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (177)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18727,7 +18833,7 @@ GameObject:
   - component: {fileID: 5554226480527337404}
   - component: {fileID: 5457605607149565797}
   - component: {fileID: 4266340698982735135}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (134)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18865,7 +18971,7 @@ GameObject:
   - component: {fileID: 3742983959842144346}
   - component: {fileID: 8227445954746094374}
   - component: {fileID: 8687737224839558945}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (170)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19003,7 +19109,7 @@ GameObject:
   - component: {fileID: 4487261752194107064}
   - component: {fileID: 2561271083835417342}
   - component: {fileID: 1445414959085354688}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (135)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19141,7 +19247,7 @@ GameObject:
   - component: {fileID: 4485527814783855951}
   - component: {fileID: 1629711466195750605}
   - component: {fileID: 7267525643104370896}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (148)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19279,7 +19385,7 @@ GameObject:
   - component: {fileID: 5522911724903852767}
   - component: {fileID: 3825402506398102496}
   - component: {fileID: 3092726435863427294}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (124)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19417,7 +19523,7 @@ GameObject:
   - component: {fileID: 6032249056839452850}
   - component: {fileID: 1967186703080942246}
   - component: {fileID: 2379354168268860104}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (25)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19555,7 +19661,7 @@ GameObject:
   - component: {fileID: 4783445375787699478}
   - component: {fileID: 6845560544580468123}
   - component: {fileID: 1667960070568464407}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (27)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19693,7 +19799,7 @@ GameObject:
   - component: {fileID: 1624983955641998335}
   - component: {fileID: 2878721840206125561}
   - component: {fileID: 757768415229955863}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (186)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19831,7 +19937,7 @@ GameObject:
   - component: {fileID: 1283066619837019606}
   - component: {fileID: 4017148155982354018}
   - component: {fileID: 3183690653316335838}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (131)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19969,7 +20075,7 @@ GameObject:
   - component: {fileID: 7424688960432096585}
   - component: {fileID: 6705943942891809560}
   - component: {fileID: 3334083508206762053}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20107,7 +20213,7 @@ GameObject:
   - component: {fileID: 3777414813720342679}
   - component: {fileID: 1082642198158199107}
   - component: {fileID: 918640320747728457}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (101)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20245,7 +20351,7 @@ GameObject:
   - component: {fileID: 1860963411717456353}
   - component: {fileID: 4095742551672785699}
   - component: {fileID: 683161323419238237}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (95)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20383,7 +20489,7 @@ GameObject:
   - component: {fileID: 2038613290005363341}
   - component: {fileID: 486268142370473034}
   - component: {fileID: 6613879922455436761}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (91)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20521,7 +20627,7 @@ GameObject:
   - component: {fileID: 1545334936178325424}
   - component: {fileID: 1725960574461636818}
   - component: {fileID: 9071475911595877948}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (77)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20659,7 +20765,7 @@ GameObject:
   - component: {fileID: 49553499108030062}
   - component: {fileID: 6139951317603820942}
   - component: {fileID: 5125761519841253181}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (82)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20797,7 +20903,7 @@ GameObject:
   - component: {fileID: 223926379343989567}
   - component: {fileID: 1773802617472317363}
   - component: {fileID: 8863758859343897428}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (171)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20935,7 +21041,7 @@ GameObject:
   - component: {fileID: 5688549833775895165}
   - component: {fileID: 623402305412456755}
   - component: {fileID: 5096648323070631477}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (190)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21073,7 +21179,7 @@ GameObject:
   - component: {fileID: 3747682865437058582}
   - component: {fileID: 306907409440408005}
   - component: {fileID: 651265466500695132}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (139)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21211,7 +21317,7 @@ GameObject:
   - component: {fileID: 8270747617816719421}
   - component: {fileID: 3569696520601993249}
   - component: {fileID: 4913038852783308846}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (126)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21338,6 +21444,37 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &7263748717100063928
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3698283335481775033}
+  m_Layer: 0
+  m_Name: SpawnPoint_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3698283335481775033
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7263748717100063928}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.86, y: -3.13, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6173820418564606228}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7279029361017452330
 GameObject:
   m_ObjectHideFlags: 0
@@ -21349,7 +21486,7 @@ GameObject:
   - component: {fileID: 6123518882231373781}
   - component: {fileID: 142550554704407499}
   - component: {fileID: 7752955609633149005}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21487,7 +21624,7 @@ GameObject:
   - component: {fileID: 5916117216007013919}
   - component: {fileID: 4460182606590086799}
   - component: {fileID: 1953965152202999478}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21625,7 +21762,7 @@ GameObject:
   - component: {fileID: 1278335533675862066}
   - component: {fileID: 5259049102139853956}
   - component: {fileID: 637650679033555211}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (174)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21763,7 +21900,7 @@ GameObject:
   - component: {fileID: 2213173820266444188}
   - component: {fileID: 6418348356170678286}
   - component: {fileID: 6842281985218717025}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (188)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21901,7 +22038,7 @@ GameObject:
   - component: {fileID: 1087086164924837840}
   - component: {fileID: 5339787408646535635}
   - component: {fileID: 7749567429506675850}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (157)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22039,7 +22176,7 @@ GameObject:
   - component: {fileID: 2533110375462914940}
   - component: {fileID: 949887157335890674}
   - component: {fileID: 2727699101942521101}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22177,7 +22314,7 @@ GameObject:
   - component: {fileID: 3567251634894164888}
   - component: {fileID: 214320134963586954}
   - component: {fileID: 4787262866747530608}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (146)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22315,7 +22452,7 @@ GameObject:
   - component: {fileID: 7419368692966136625}
   - component: {fileID: 5269585722691398080}
   - component: {fileID: 5476004205053122962}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (16)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22453,7 +22590,7 @@ GameObject:
   - component: {fileID: 1517429931203352655}
   - component: {fileID: 3230175127323433355}
   - component: {fileID: 6950605202862249850}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22591,7 +22728,7 @@ GameObject:
   - component: {fileID: 2606134095315936902}
   - component: {fileID: 1707719595510415967}
   - component: {fileID: 7516045824506733378}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (98)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22729,7 +22866,7 @@ GameObject:
   - component: {fileID: 2846905939209265556}
   - component: {fileID: 403285115002130982}
   - component: {fileID: 5817858974798560363}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (79)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22867,7 +23004,7 @@ GameObject:
   - component: {fileID: 273728313212945884}
   - component: {fileID: 6730371558320495358}
   - component: {fileID: 1471051922590574105}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (132)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23005,7 +23142,7 @@ GameObject:
   - component: {fileID: 9065289570971576094}
   - component: {fileID: 2639172373573283580}
   - component: {fileID: 9014553451170255024}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (93)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23143,7 +23280,7 @@ GameObject:
   - component: {fileID: 3228935253881276344}
   - component: {fileID: 7459410752659781590}
   - component: {fileID: 380428155748774899}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (122)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23281,7 +23418,7 @@ GameObject:
   - component: {fileID: 5945529638791563908}
   - component: {fileID: 1135049058795078168}
   - component: {fileID: 3766311987761455786}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (118)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23419,7 +23556,7 @@ GameObject:
   - component: {fileID: 3739795379701960790}
   - component: {fileID: 1852849183301492022}
   - component: {fileID: 8144902614851724625}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (20)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23557,7 +23694,7 @@ GameObject:
   - component: {fileID: 1038784541035178873}
   - component: {fileID: 6395309853447788836}
   - component: {fileID: 5870199728108376249}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (87)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23695,7 +23832,7 @@ GameObject:
   - component: {fileID: 5209714127131547476}
   - component: {fileID: 4620499529262881401}
   - component: {fileID: 5335031049445199963}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (166)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23833,7 +23970,7 @@ GameObject:
   - component: {fileID: 5921034681155860986}
   - component: {fileID: 6578942681150067330}
   - component: {fileID: 887826774646654502}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (158)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23971,7 +24108,7 @@ GameObject:
   - component: {fileID: 4909056695671382744}
   - component: {fileID: 7287159055646213059}
   - component: {fileID: 1350983639249137883}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (69)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24109,7 +24246,7 @@ GameObject:
   - component: {fileID: 8260034805279961144}
   - component: {fileID: 2835409137064499771}
   - component: {fileID: 1814969903387144300}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (62)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24247,7 +24384,7 @@ GameObject:
   - component: {fileID: 4745828915514074120}
   - component: {fileID: 7490595323637484140}
   - component: {fileID: 2915675059505492006}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (116)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24385,7 +24522,7 @@ GameObject:
   - component: {fileID: 159666737601003839}
   - component: {fileID: 8477948150056835904}
   - component: {fileID: 2080189067190060274}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (181)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24523,7 +24660,7 @@ GameObject:
   - component: {fileID: 4125149399881614154}
   - component: {fileID: 3319076478512409341}
   - component: {fileID: 1632434655362848102}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (153)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24661,7 +24798,7 @@ GameObject:
   - component: {fileID: 8476765719593569402}
   - component: {fileID: 6186258179833431359}
   - component: {fileID: 4086318549439736034}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (179)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24799,7 +24936,7 @@ GameObject:
   - component: {fileID: 4597739727009255975}
   - component: {fileID: 51980197875031449}
   - component: {fileID: 2391265095882789703}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (57)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24937,7 +25074,7 @@ GameObject:
   - component: {fileID: 981833994495525827}
   - component: {fileID: 3776692102878053246}
   - component: {fileID: 4529406542349656643}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (60)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25075,7 +25212,7 @@ GameObject:
   - component: {fileID: 4368166839947933328}
   - component: {fileID: 8923257407770813007}
   - component: {fileID: 8619106280400623403}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25213,7 +25350,7 @@ GameObject:
   - component: {fileID: 7440508870081719904}
   - component: {fileID: 7452867854542671446}
   - component: {fileID: 5450472218992705184}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (44)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25351,7 +25488,7 @@ GameObject:
   - component: {fileID: 1852485277421270593}
   - component: {fileID: 896413583792356844}
   - component: {fileID: 147866026733030048}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (23)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25489,7 +25626,7 @@ GameObject:
   - component: {fileID: 8925856191527543752}
   - component: {fileID: 2596134492358097449}
   - component: {fileID: 6732665206930289939}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (42)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25627,7 +25764,7 @@ GameObject:
   - component: {fileID: 3585248751697217620}
   - component: {fileID: 637793652109685385}
   - component: {fileID: 3630090021269099604}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (123)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25765,7 +25902,7 @@ GameObject:
   - component: {fileID: 8056184040837483144}
   - component: {fileID: 5700246754225170109}
   - component: {fileID: 4676916139433325229}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (33)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25903,7 +26040,7 @@ GameObject:
   - component: {fileID: 2539554996517276778}
   - component: {fileID: 2675466303927841793}
   - component: {fileID: 5743471451992368410}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (35)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26041,7 +26178,7 @@ GameObject:
   - component: {fileID: 9145700302364309142}
   - component: {fileID: 13540575820918039}
   - component: {fileID: 7296249593793448353}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (71)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26179,7 +26316,7 @@ GameObject:
   - component: {fileID: 2777709546802049000}
   - component: {fileID: 4038109894354754835}
   - component: {fileID: 2055904976391278968}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (94)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26317,7 +26454,7 @@ GameObject:
   - component: {fileID: 5660510858221900175}
   - component: {fileID: 1426521834945448002}
   - component: {fileID: 4258117525828821776}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26455,7 +26592,7 @@ GameObject:
   - component: {fileID: 8276234416657426070}
   - component: {fileID: 2815917797955199463}
   - component: {fileID: 8474169765324462707}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (76)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26593,7 +26730,7 @@ GameObject:
   - component: {fileID: 7674679891104183004}
   - component: {fileID: 2560639009845262409}
   - component: {fileID: 3905965447003020585}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (17)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26720,6 +26857,37 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &9141880395971428279
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7495402689309392170}
+  m_Layer: 0
+  m_Name: SpawnPoint_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7495402689309392170
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9141880395971428279}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 7.75, y: 3.21, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6173820418564606228}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &9217404894108352127
 GameObject:
   m_ObjectHideFlags: 0
@@ -26731,7 +26899,7 @@ GameObject:
   - component: {fileID: 291973983408059925}
   - component: {fileID: 6130921870129844654}
   - component: {fileID: 6396836195232445555}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (45)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

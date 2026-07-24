@@ -3,13 +3,15 @@ using UnityEngine;
 
 public class MiniGameController : MonoBehaviour
 {
-    [Header("Mini Game 2")]
+    [Header("Mini Game 2 - Cage")]
     public GameObject cagePrefab;
     public Transform cursorTransform;
-    public float breakTime = 15f;
 
-    [Header("Button To Disable")]
-    [Tooltip("ลาก Collider2D ของปุ่มกด (เช่น วัตถุ CircleCountDown) มาใส่ที่นี่")]
+    [Header("Mini Game 3 - Maze")]
+    public GameObject maze;
+    public MazeExitButton mazeExitButton;
+
+    [Header("Button Collider (Optional / Not Used for Maze)")]
     public Collider2D buttonCollider;
 
     [Header("Random Voice")]
@@ -19,34 +21,91 @@ public class MiniGameController : MonoBehaviour
     public int firstSoundIndex = 13;
     public int lastSoundIndex = 22;
 
+    [Header("Break Timing")]
+    public float breakTimeBeforeCage = 15f;
+    public float breakTimeBeforeMaze = 15f;
+    public float breakTimeAfterMaze = 15f;
+
     private bool miniGameRunning = false;
+
+    // ---------- MINI GAME 1 → 2 ----------
 
     public void MiniGame1Completed()
     {
-        Debug.Log("MiniGame1Completed Called");
+        if (miniGameRunning) return;
+        miniGameRunning = true;
+        StartCoroutine(BreakRoutine(breakTimeBeforeCage, StartMiniGame2));
+    }
+
+    private void StartMiniGame2()
+    {
+        // ปิดปุ่มเฉพาะช่วงกรง (Cage) ครอบ
+        if (buttonCollider != null) buttonCollider.enabled = false;
+
+        if (cagePrefab != null && cursorTransform != null)
+        {
+            GameObject spawnedCage = Instantiate(cagePrefab, cursorTransform.position, Quaternion.identity);
+            StartCoroutine(WaitUntilCageDestroyed(spawnedCage));
+        }
+
+        miniGameRunning = false;
+    }
+
+    private IEnumerator WaitUntilCageDestroyed(GameObject cageInstance)
+    {
+        while (cageInstance != null)
+        {
+            yield return null;
+        }
+
+        MiniGame2Completed();
+    }
+
+    public void MiniGame2Completed()
+    {
+        // กรงแตก -> คืนค่าเปิด Collider ปุ่ม
+        if (buttonCollider != null) buttonCollider.enabled = true;
 
         if (miniGameRunning) return;
-
         miniGameRunning = true;
-        StartCoroutine(BreakRoutine());
-        StartCoroutine(DebugBreakCountdown(breakTime));
+        StartCoroutine(BreakRoutine(breakTimeBeforeMaze, StartMiniGame3));
     }
 
-    private IEnumerator DebugBreakCountdown(float duration)
+    // ---------- MINI GAME 3 (MAZE) ----------
+
+    private void StartMiniGame3()
     {
-        float remaining = duration;
-        while (remaining > 0f)
+        // [ปลดออกแล้ว] ไม่มีการสั่ง buttonCollider.enabled = false ในช่วง Maze อีกต่อไป
+
+        // เปิด Maze และเปิดใช้งานปุ่มกดตรงกลาง
+        if (maze != null)
         {
-            Debug.Log($"[Break Countdown] เหลืออีก {Mathf.CeilToInt(remaining)} วิ ก่อนเริ่ม Mini Game 2");
-            yield return new WaitForSeconds(1f);
-            remaining -= 1f;
+            maze.SetActive(true);
+            if (mazeExitButton != null) mazeExitButton.ActivateButton();
         }
-        Debug.Log("[Break Countdown] หมดเวลาพักแล้ว");
+
+        miniGameRunning = false;
     }
 
-    private IEnumerator BreakRoutine()
+    public void MiniGame3Completed()
     {
-        float remainingTime = breakTime;
+        Debug.Log("Mini Game 3 Complete");
+
+        if (!miniGameRunning)
+        {
+            miniGameRunning = true;
+            StartCoroutine(BreakRoutine(breakTimeAfterMaze, () => {
+                Debug.Log("จบช่วงพักหลัง Mini Game 3 เรียบร้อย");
+                miniGameRunning = false;
+            }));
+        }
+    }
+
+    // ---------- SHARED HELPERS ----------
+
+    private IEnumerator BreakRoutine(float duration, System.Action onComplete)
+    {
+        float remainingTime = duration;
 
         while (remainingTime > 5f)
         {
@@ -73,54 +132,6 @@ public class MiniGameController : MonoBehaviour
         if (remainingTime > 0)
             yield return new WaitForSeconds(remainingTime);
 
-        StartMiniGame2();
-    }
-
-    private void StartMiniGame2()
-    {
-        // 🔒 1. ปิด Collider ของปุ่มชั่วคราว
-        if (buttonCollider != null)
-        {
-            buttonCollider.enabled = false;
-        }
-
-        if (cagePrefab != null && cursorTransform != null)
-        {
-            // สร้างกรงขึ้นมา และเก็บตัวแปร instance ไว้
-            GameObject spawnedCage = Instantiate(cagePrefab, cursorTransform.position, Quaternion.identity);
-
-            // 🕵️ 2. ให้ Coroutine คอยเฝ้ากรงตัวนี้ไว้
-            StartCoroutine(WaitUntilCageDestroyed(spawnedCage));
-        }
-        else
-        {
-            Debug.LogWarning("MiniGameController : cagePrefab หรือ cursorTransform ยังไม่ได้ assign.");
-        }
-
-        miniGameRunning = false;
-    }
-
-    // Coroutine เฝ้าเช็คว่ากรงโดน Destroy ไปหรือยัง
-    private IEnumerator WaitUntilCageDestroyed(GameObject cageInstance)
-    {
-        // วนลูปรอจนกว่า cageInstance จะกลายเป็น null (ถูก Destroy)
-        while (cageInstance != null)
-        {
-            yield return null; // รอเฟรมถัดไป
-        }
-
-        // 🔓 3. พอกรงถูกทำลายแล้ว สั่งเปิด Collider ปุ่มกลับมาทันที!
-        if (buttonCollider != null)
-        {
-            buttonCollider.enabled = true;
-            Debug.Log("[MiniGameController] กรงถูกทำลายแล้ว - เปิดปุ่มให้คลิกได้ตามปกติ");
-        }
-
-        MiniGame2Completed();
-    }
-
-    public void MiniGame2Completed()
-    {
-        Debug.Log("Mini Game 2 Complete");
+        onComplete?.Invoke();
     }
 }

@@ -207,4 +207,9 @@ public class CircleCountDown : MonoBehaviour
         Vector3 center = Application.isPlaying ? originalButtonPosition : transform.position;
         Gizmos.DrawWireCube(center, new Vector3(movementAreaSize.x, movementAreaSize.y, 0f));
     }
+
+    public void minustime()
+    {
+        CurrentCount -= 10;
+    }
 }

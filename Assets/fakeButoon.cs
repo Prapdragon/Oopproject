@@ -1,0 +1,175 @@
+using UnityEngine;
+using TMPro;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(AudioSource))]
+public class FakeCircleButton : MonoBehaviour
+{
+    [Header("Reference to Real Button")]
+    public CircleCountDown realButton;
+
+    public TextMeshProUGUI CountDownDisplay;
+    public Sprite[] CurSorSprite;
+    
+    [Header("Audio Settings")]
+    public AudioClip clickSound;
+    public AudioClip releaseSound; 
+    private AudioSource audioSource;
+    
+    private SpriteRenderer cursorSpriteRenderer; 
+    public bool isPlayerInRange = false;
+    private SpriteRenderer thisSpriteRenderer; 
+    public Sprite[] ButtonSprite;
+
+    [Header("UI Movement Settings")]
+    public Vector2 textPressOffset = new Vector2(0f, -5f);
+    
+    private RectTransform textRectTransform;
+    private Vector2 originalTextPosition;
+
+    [Header("Button Movement Settings")]
+    public bool buttonmovement = false;
+    public int clicksToMove = 5;
+    public Vector2 movementAreaSize = new Vector2(5f, 5f);
+    public float moveSpeed = 10f;
+    
+    private int clickCounter = 0;
+    private bool lastButtonMovementState;
+
+    // --- NEW: These are now public so the Spawner can control them ---
+    [HideInInspector] public Vector3 originalButtonPosition;
+    [HideInInspector] public Vector3 targetPosition; 
+    [HideInInspector] public bool isSlidingExternally = false;
+
+    public void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+        thisSpriteRenderer = this.gameObject.GetComponent<SpriteRenderer>();
+        
+        if (CountDownDisplay != null)
+        {
+            textRectTransform = CountDownDisplay.rectTransform;
+            originalTextPosition = textRectTransform.anchoredPosition;
+        }
+
+        originalButtonPosition = transform.position;
+        targetPosition = originalButtonPosition; 
+        lastButtonMovementState = buttonmovement;
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            isPlayerInRange = true;
+            cursorSpriteRenderer = other.GetComponent<SpriteRenderer>();
+            
+            if (cursorSpriteRenderer != null)
+            {
+                cursorSpriteRenderer.sprite = CurSorSprite[1];
+            }
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            isPlayerInRange = false;
+            
+            if (cursorSpriteRenderer != null)
+            {
+                cursorSpriteRenderer.sprite = CurSorSprite[0];
+            }
+            cursorSpriteRenderer = null;
+
+            thisSpriteRenderer.sprite = ButtonSprite[0];
+            if (textRectTransform != null)
+            {
+                textRectTransform.anchoredPosition = originalTextPosition;
+            }
+        }
+    }
+
+    public void Update()
+    {
+        if (CountDownDisplay != null && realButton != null)
+        {
+            CountDownDisplay.text = Mathf.FloorToInt(realButton.CurrentCount).ToString();
+        }
+
+        // --- NEW: Only do our internal movement if the Spawner isn't currently sliding us ---
+        if (!isSlidingExternally && transform.position != targetPosition)
+        {
+            transform.position = Vector3.Lerp(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+        }
+
+        if (buttonmovement != lastButtonMovementState)
+        {
+            if (!buttonmovement)
+            {
+                targetPosition = originalButtonPosition;
+                clickCounter = 0;
+            }
+            lastButtonMovementState = buttonmovement;
+        }
+
+        if (Mouse.current == null) return;
+
+        bool isLeftClicked = Mouse.current.leftButton.wasPressedThisFrame;
+        bool isLeftReleased = Mouse.current.leftButton.wasReleasedThisFrame;
+
+        if (isPlayerInRange)
+        {
+            if (isLeftClicked && cursorSpriteRenderer != null)
+            {
+                thisSpriteRenderer.sprite = ButtonSprite[1];
+                cursorSpriteRenderer.sprite = CurSorSprite[2];
+                
+                if (textRectTransform != null)
+                {
+                    textRectTransform.anchoredPosition = originalTextPosition + textPressOffset;
+                }
+
+                if (clickSound != null)
+                {
+                    audioSource.PlayOneShot(clickSound);
+                }
+                
+                if (buttonmovement)
+                {
+                    clickCounter++;
+                    if (clickCounter >= clicksToMove)
+                    {
+                        clickCounter = 0; 
+                        float randomX = originalButtonPosition.x + Random.Range(-movementAreaSize.x / 2f, movementAreaSize.x / 2f);
+                        float randomY = originalButtonPosition.y + Random.Range(-movementAreaSize.y / 2f, movementAreaSize.y / 2f);
+                        targetPosition = new Vector3(randomX, randomY, originalButtonPosition.z);
+                    }
+                }
+            }
+            else if (isLeftReleased && cursorSpriteRenderer != null)
+            {
+                thisSpriteRenderer.sprite = ButtonSprite[0];
+                cursorSpriteRenderer.sprite = CurSorSprite[1]; 
+                
+                if (textRectTransform != null)
+                {
+                    textRectTransform.anchoredPosition = originalTextPosition;
+                }
+                
+                if (releaseSound != null)
+                {
+                    audioSource.PlayOneShot(releaseSound);
+                }
+            }
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Vector3 center = Application.isPlaying ? originalButtonPosition : transform.position;
+        Gizmos.DrawWireCube(center, new Vector3(movementAreaSize.x, movementAreaSize.y, 0f));
+    }
+}

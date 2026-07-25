@@ -193,6 +193,6 @@ public class CircleCountDown : MonoBehaviour
 
     public void MinusTime()
     {
-        CurrentCount -=10;
+        CurrentCount     -=10;
     }
 }

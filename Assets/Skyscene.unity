@@ -3457,6 +3457,10 @@ PrefabInstance:
       propertyPath: onMovementDetectedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 716212676}
+    - target: {fileID: 8330382885454439147, guid: 6da31e7a4be0fab4ab8d512522e791ce, type: 3}
+      propertyPath: onMovementDetectedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: MinusTime
+      objectReference: {fileID: 0}
     - target: {fileID: 8651770614756344265, guid: 6da31e7a4be0fab4ab8d512522e791ce, type: 3}
       propertyPath: m_Name
       value: Larry

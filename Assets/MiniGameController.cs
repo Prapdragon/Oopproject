@@ -26,6 +26,28 @@ public class MiniGameController : MonoBehaviour
     public float breakTimeBeforeMaze = 15f;
     public float breakTimeAfterMaze = 15f;
 
+    [Header("Mini Game 4 - Flip (Sans Cursor Throw)")]
+    [Tooltip("Drag the 'FuCKTHIS MINIGAME' GameObject here (the one holding SansCursorMiniGame). It should start DISABLED in the scene; this script will SetActive(true) it after the break following Mini Game 3.")]
+    public GameObject flipMiniGameObject;
+    [Tooltip("How long (seconds) Mini Game 4 stays active before it auto-ends.")]
+    public float miniGame4Duration = 60f;
+    [Tooltip("Break time (seconds) after Mini Game 4 ends, same style as the other breaks.")]
+    public float breakTimeAfterFlip = 15f;
+
+    [Header("Mini Game 5 - Button Move + Gravity")]
+    [Tooltip("The CircleCountDown script - we'll flip its 'buttonmovement' bool on/off.")]
+    public CircleCountDown circleCountDown;
+    [Tooltip("Normal snap-to-mouse cursor script. Gets DISABLED for the duration of Mini Game 5.")]
+    public CursorReu normalCursorScript;
+    [Tooltip("Heavy physics/gravity cursor script. Gets ENABLED for the duration of Mini Game 5, regardless of any click count.")]
+    public FollowMousePhysics physicsCursorScript;
+    [Tooltip("The Mini Game 1 struggle script that also watches physicsCursorScript. Must be DISABLED during Mini Game 5, otherwise it will think Mini Game 1 restarted and auto-turn-off gravity after 5 clicks.")]
+    public StruggleTimerController struggleTimerController;
+    [Tooltip("How long (seconds) Mini Game 5 stays active before it auto-ends.")]
+    public float miniGame5Duration = 60f;
+    [Tooltip("Break time (seconds) after Mini Game 5 ends, same style as the other breaks.")]
+    public float breakTimeAfterMiniGame5 = 15f;
+
     private bool miniGameRunning = false;
 
     // ---------- MINI GAME 1 → 2 ----------
@@ -97,8 +119,106 @@ public class MiniGameController : MonoBehaviour
             StartCoroutine(BreakRoutine(breakTimeAfterMaze, () => {
                 Debug.Log("จบช่วงพักหลัง Mini Game 3 เรียบร้อย");
                 miniGameRunning = false;
+                StartMiniGame4Flip();
             }));
         }
+    }
+
+    // ---------- MINI GAME 4 (FLIP / SANS THROW) ----------
+
+    private void StartMiniGame4Flip()
+    {
+        if (flipMiniGameObject != null)
+        {
+            flipMiniGameObject.SetActive(true);
+            Debug.Log("Mini Game 4 (Flip) Activated - จะทำงาน " + miniGame4Duration + " วินาที");
+            StartCoroutine(RunMiniGame4Timer());
+        }
+        else
+        {
+            Debug.LogWarning("[MiniGameController] flipMiniGameObject ยังไม่ได้ลากใส่ใน Inspector!");
+        }
+    }
+
+    private IEnumerator RunMiniGame4Timer()
+    {
+        yield return new WaitForSeconds(miniGame4Duration);
+
+        MiniGame4Completed();
+    }
+
+    public void MiniGame4Completed()
+    {
+        Debug.Log("Mini Game 4 (Flip) Complete");
+
+        if (flipMiniGameObject != null)
+        {
+            flipMiniGameObject.SetActive(false);
+        }
+
+        if (miniGameRunning) return;
+        miniGameRunning = true;
+        StartCoroutine(BreakRoutine(breakTimeAfterFlip, () => {
+            Debug.Log("จบช่วงพักหลัง Mini Game 4 เรียบร้อย");
+            miniGameRunning = false;
+            StartMiniGame5();
+        }));
+    }
+
+    // ---------- MINI GAME 5 (BUTTON MOVE + GRAVITY) ----------
+
+    private void StartMiniGame5()
+    {
+        if (circleCountDown != null)
+        {
+            circleCountDown.buttonmovement = true;
+        }
+        else
+        {
+            Debug.LogWarning("[MiniGameController] circleCountDown ยังไม่ได้ลากใส่ใน Inspector!");
+        }
+
+        // ปิด StruggleTimerController ก่อน ไม่งั้นมันจะคิดว่า Mini Game 1 เริ่มใหม่
+        // (มันคอยเช็ค physicsCursorScript.enabled เปลี่ยนจาก false->true) แล้วพอครบ 5 คลิก
+        // มันจะสั่งปิด gravity เองทันที ทั้งที่ Mini Game 5 ต้องเปิดค้างไว้เต็ม 1 นาที
+        if (struggleTimerController != null) struggleTimerController.enabled = false;
+        else Debug.LogWarning("[MiniGameController] struggleTimerController ยังไม่ได้ลากใส่ใน Inspector! (gravity อาจหลุดก่อนเวลาถ้ากดครบ 5 คลิก)");
+
+        if (normalCursorScript != null) normalCursorScript.enabled = false;
+        else Debug.LogWarning("[MiniGameController] normalCursorScript ยังไม่ได้ลากใส่ใน Inspector!");
+
+        if (physicsCursorScript != null) physicsCursorScript.enabled = true;
+        else Debug.LogWarning("[MiniGameController] physicsCursorScript ยังไม่ได้ลากใส่ใน Inspector!");
+
+        Debug.Log("Mini Game 5 (Button Move + Gravity) Activated - จะทำงาน " + miniGame5Duration + " วินาที (ไม่สนจำนวนคลิก)");
+        StartCoroutine(RunMiniGame5Timer());
+    }
+
+    private IEnumerator RunMiniGame5Timer()
+    {
+        yield return new WaitForSeconds(miniGame5Duration);
+
+        MiniGame5Completed();
+    }
+
+    public void MiniGame5Completed()
+    {
+        Debug.Log("Mini Game 5 (Button Move + Gravity) Complete");
+
+        if (circleCountDown != null) circleCountDown.buttonmovement = false;
+        if (physicsCursorScript != null) physicsCursorScript.enabled = false;
+        if (normalCursorScript != null) normalCursorScript.enabled = true;
+
+        // เปิด StruggleTimerController กลับคืนไว้เผื่อใช้งานในอนาคต
+        // (ตอนนี้ physicsCursorScript ปิดอยู่แล้ว มันจะยังไม่เริ่มทำงานจนกว่าจะมีอะไรมาเปิด physics cursor อีกครั้ง)
+        if (struggleTimerController != null) struggleTimerController.enabled = true;
+
+        if (miniGameRunning) return;
+        miniGameRunning = true;
+        StartCoroutine(BreakRoutine(breakTimeAfterMiniGame5, () => {
+            Debug.Log("จบช่วงพักหลัง Mini Game 5 เรียบร้อย");
+            miniGameRunning = false;
+        }));
     }
 
     // ---------- SHARED HELPERS ----------

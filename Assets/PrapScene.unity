@@ -829,8 +829,8 @@ Transform:
   m_GameObject: {fileID: 476289498}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 4.4, z: 0}
-  m_LocalScale: {x: -18.46, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 4.4647, z: 0}
+  m_LocalScale: {x: -18.46, y: 0.8705, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 137614630}
@@ -1342,7 +1342,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc5ed9823d5557b4ab618ef0cf395cf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  countDownScript: {fileID: 0}
+  countDownScript: {fileID: 1555944774}
   pushAmount: 1
   pushSpeed: 30
   returnDelay: 0.05
@@ -1403,7 +1403,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -4560063523603934338, guid: fca50740f51547c48ab26eb3ceccd236, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1710,7 +1710,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrefabScroller
   bgPrefab: {fileID: 0}
-  bgSprite: {fileID: -1872201492401880902, guid: 0f01d2ab311536f43bcf4e0368e67b64, type: 3}
+  bgSprite: {fileID: 7616512928004060335, guid: f8dca93462671ad4aa8035fdb29199cd, type: 3}
   speedX: 0.5
   speedY: 0.5
   scaleMultiplier: 1.07
@@ -1866,6 +1866,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &973060232 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4361612992205454864, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+  m_PrefabInstance: {fileID: 1383692494}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1099131577
 GameObject:
   m_ObjectHideFlags: 0
@@ -2317,7 +2322,7 @@ Transform:
   m_GameObject: {fileID: 1378216683}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.44311, y: 0.73918, z: 0}
+  m_LocalPosition: {x: 0.44311, y: 1.03, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2325,6 +2330,95 @@ Transform:
   - {fileID: 612934190}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1383692494
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7886607906597490, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4361612992205454864, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: m_Name
+      value: FakeButtonMiniggame
+      objectReference: {fileID: 0}
+    - target: {fileID: 4361612992205454864, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5235386800146319617, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 25.03077
+      objectReference: {fileID: 0}
+    - target: {fileID: 5235386800146319617, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.72509
+      objectReference: {fileID: 0}
+    - target: {fileID: 5235386800146319617, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5235386800146319617, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5235386800146319617, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5235386800146319617, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5235386800146319617, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5235386800146319617, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5235386800146319617, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5235386800146319617, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6768470989272890672, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: realButton
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8396311321256956631, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: realButton
+      value: 
+      objectReference: {fileID: 1555944774}
+    - target: {fileID: 8396311321256956631, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: swapsPerRound
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8396311321256956631, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: totalRoundsToPlay
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8396311321256956631, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: 'slotPositions.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1555944776}
+    - target: {fileID: 8552675466552602280, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
+      propertyPath: miniGameController
+      value: 
+      objectReference: {fileID: 2055621143}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: af894993b85b3204491c0752dfb1f80f, type: 3}
 --- !u!1 &1411130748
 GameObject:
   m_ObjectHideFlags: 0
@@ -2936,7 +3030,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3783344954551525544, guid: d5cd342d3e5ecca40be9c16880be1426, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3383,6 +3477,8 @@ MonoBehaviour:
   struggleTimerController: {fileID: 1700423976}
   miniGame5Duration: 60
   breakTimeAfterMiniGame5: 15
+  shuffleMiniGameObject: {fileID: 973060232}
+  breakTimeAfterShuffle: 15
 --- !u!4 &2055621144
 Transform:
   m_ObjectHideFlags: 0
@@ -3417,4 +3513,5 @@ SceneRoots:
   - {fileID: 874805555}
   - {fileID: 230560066}
   - {fileID: 2002274334}
+  - {fileID: 1383692494}
   - {fileID: 1378216685}

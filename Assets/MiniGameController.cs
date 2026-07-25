@@ -48,6 +48,12 @@ public class MiniGameController : MonoBehaviour
     [Tooltip("Break time (seconds) after Mini Game 5 ends, same style as the other breaks.")]
     public float breakTimeAfterMiniGame5 = 15f;
 
+    [Header("Mini Game 6 - Shuffle (Fake Button Spawner)")]
+    [Tooltip("Drag the 'FakeButtonMiniggame' GameObject here (holds FakeButtonSpawner + MiniGame6ShuffleController). Must start DISABLED in the scene.")]
+    public GameObject shuffleMiniGameObject;
+    [Tooltip("Break time (seconds) after Mini Game 6 ends, same style as the other breaks.")]
+    public float breakTimeAfterShuffle = 15f;
+
     private bool miniGameRunning = false;
 
     // ---------- MINI GAME 1 → 2 ----------
@@ -217,6 +223,36 @@ public class MiniGameController : MonoBehaviour
         miniGameRunning = true;
         StartCoroutine(BreakRoutine(breakTimeAfterMiniGame5, () => {
             Debug.Log("จบช่วงพักหลัง Mini Game 5 เรียบร้อย");
+            miniGameRunning = false;
+            StartMiniGame6();
+        }));
+    }
+
+    // ---------- MINI GAME 6 (SHUFFLE) ----------
+
+    private void StartMiniGame6()
+    {
+        if (shuffleMiniGameObject != null)
+        {
+            shuffleMiniGameObject.SetActive(true);
+            Debug.Log("Mini Game 6 (Shuffle) Activated - จะเร็วขึ้นเรื่อยๆ ตามจำนวนรอบ");
+        }
+        else
+        {
+            Debug.LogWarning("[MiniGameController] shuffleMiniGameObject ยังไม่ได้ลากใส่ใน Inspector!");
+        }
+    }
+
+    // Called by MiniGame6ShuffleController.OnDisable() the moment
+    // FakeButtonSpawner finishes all its rounds and deactivates itself.
+    public void MiniGame6Completed()
+    {
+        Debug.Log("Mini Game 6 (Shuffle) Complete");
+
+        if (miniGameRunning) return;
+        miniGameRunning = true;
+        StartCoroutine(BreakRoutine(breakTimeAfterShuffle, () => {
+            Debug.Log("จบช่วงพักหลัง Mini Game 6 เรียบร้อย");
             miniGameRunning = false;
         }));
     }

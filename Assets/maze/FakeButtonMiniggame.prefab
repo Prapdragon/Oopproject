@@ -540,6 +540,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5235386800146319617}
   - component: {fileID: 8396311321256956631}
+  - component: {fileID: 8552675466552602280}
   - component: {fileID: 5289814345273085875}
   m_Layer: 0
   m_Name: FakeButtonMiniggame
@@ -619,6 +620,21 @@ MonoBehaviour:
   correctSound: {fileID: 8300000, guid: dbf0837f4851fe14d8f36d67f6ecc642, type: 3}
   wrongSound: {fileID: 8300000, guid: 67af4f48d2bc0b4428a21241a24a1e42, type: 3}
   wrongPenaltyAmount: 10
+--- !u!114 &8552675466552602280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4361612992205454864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33488400a1c7b294498fb7ecb3dfe90e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniGame6ShuffleController
+  spawner: {fileID: 8396311321256956631}
+  miniGameController: {fileID: 0}
+  maxSpeedMultiplier: 2
 --- !u!82 &5289814345273085875
 AudioSource:
   m_ObjectHideFlags: 0

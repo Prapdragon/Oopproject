@@ -1399,7 +1399,7 @@ GameObject:
   - component: {fileID: 360893456}
   - component: {fileID: 360893455}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: Q&A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2734,7 +2734,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &874805554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2961,7 +2961,7 @@ Transform:
   m_GameObject: {fileID: 971770094}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.333335, y: 59.66667, z: 0}
+  m_LocalPosition: {x: 1, y: -7.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4237,13 +4237,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1555944771}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.75297, y: 0.17256, z: 0}
   m_LocalScale: {x: 0.23, y: 0.23, z: 0.23}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 660069996}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2055621144}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1555944777
 MonoBehaviour:
@@ -4636,6 +4636,11 @@ MonoBehaviour:
   physicsCursorScript: {fileID: 1700423975}
   minRandomClicksBeforeSound: 5
   maxRandomClicksBeforeSound: 10
+--- !u!1 &1791400195 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8651770614756344265, guid: 6da31e7a4be0fab4ab8d512522e791ce, type: 3}
+  m_PrefabInstance: {fileID: 2139516785}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1836411638
 GameObject:
   m_ObjectHideFlags: 0
@@ -4789,7 +4794,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1882156365
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4802,7 +4807,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80b4551e04a8e174b9c7a3ae7e3430eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  cursorLight: {fileID: 0}
+  cursorLight: {fileID: 971770094}
   globalLight2D: {fileID: 619394801}
   textsToFade:
   - {fileID: 0}
@@ -5169,12 +5174,12 @@ MonoBehaviour:
   breakTimeAfterMiniGame5: 15
   shuffleMiniGameObject: {fileID: 973060232}
   breakTimeAfterShuffle: 15
-  qaCanvasObject: {fileID: 0}
+  qaCanvasObject: {fileID: 360893454}
   breakTimeAfterQA: 15
   skillCheckManager: {fileID: 0}
   miniGame7Duration: 60
   breakTimeAfterSkillCheck: 15
-  redLightGreenLightObject: {fileID: 0}
+  redLightGreenLightObject: {fileID: 1791400195}
   miniGame8Duration: 60
   breakTimeAfterRedLight: 15
 --- !u!4 &2055621144
@@ -5189,7 +5194,8 @@ Transform:
   m_LocalPosition: {x: 0.75297, y: -0.17256, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1555944776}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2108289296
@@ -5363,7 +5369,6 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 2055621144}
-  - {fileID: 1555944776}
   - {fileID: 779074813}
   - {fileID: 137614630}
   - {fileID: 1700423969}
@@ -5376,9 +5381,9 @@ SceneRoots:
   - {fileID: 917707439}
   - {fileID: 1383692494}
   - {fileID: 874805555}
+  - {fileID: 360893461}
   - {fileID: 1378216685}
   - {fileID: 2139516785}
   - {fileID: 2108289298}
-  - {fileID: 914436079}
-  - {fileID: 360893461}
   - {fileID: 1882156366}
+  - {fileID: 914436079}

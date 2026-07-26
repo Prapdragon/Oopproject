@@ -35,6 +35,12 @@ public class PushAndCollide : MonoBehaviour
     public ParticleSystem hitButtonParticles;
     public ParticleSystem hitWallParticles;
 
+    [Header("Skill Check Bonus")]
+    [Tooltip("ปกติกดโดนปุ่ม (ผ่าน Trigger 'Button') จะได้ตามค่า normalPushAmount แต่ถ้ากด Skill Check โดน (Great/Good) จะได้เพิ่มตามค่า skillCheckBonusAmount แทน ถ้ากด Skill Check พลาด (Fail) จะถูกหักตามค่า skillCheckMissPenalty")]
+    public float normalPushAmount = 10f;
+    public float skillCheckBonusAmount = 10f;
+    public float skillCheckMissPenalty = 10f;
+
     private bool isPushing = false; 
     private bool hitSolidWall = false; 
     private Vector3 originalPosition;
@@ -158,10 +164,45 @@ public class PushAndCollide : MonoBehaviour
 
             if (countDownScript != null)
             {
-                countDownScript.CurrentCount++;
+                countDownScript.CurrentCount += normalPushAmount;
                 countDownScript.CurrentCount = Mathf.Clamp(countDownScript.CurrentCount, 0, countDownScript.MaxCountDown + 1);
             }
         }
+    }
+
+    /// <summary>
+    /// เรียกจาก UnityEvent "On Great Success" / "On Good Success" ของ SkillCheckManager (ผูกใน Inspector)
+    /// ให้รางวัลมากกว่ากดโดนปุ่มปกติ (+1) - ตามค่า skillCheckBonusAmount (ปกติ = 10)
+    /// ไม่ผูกกับ "On Fail" เพราะพลาด Skill Check ไม่ควรได้แต้ม
+    /// </summary>
+    public void AddSkillCheckBonus()
+    {
+        if (countDownScript != null)
+        {
+            countDownScript.CurrentCount += skillCheckBonusAmount;
+            countDownScript.CurrentCount = Mathf.Clamp(countDownScript.CurrentCount, 0, countDownScript.MaxCountDown + 1);
+        }
+
+        // ใช้ juice ชุดเดียวกับตอนกดโดนปุ่มปกติ
+        PlaySound(hitButtonSound);
+        if (hitButtonParticles != null) hitButtonParticles.Play();
+    }
+
+    /// <summary>
+    /// เรียกจาก UnityEvent "On Fail" ของ SkillCheckManager (ผูกใน Inspector)
+    /// กด Skill Check พลาด -> หักแต้มตามค่า skillCheckMissPenalty (ปกติ = 10)
+    /// </summary>
+    public void SubtractSkillCheckMiss()
+    {
+        if (countDownScript != null)
+        {
+            countDownScript.CurrentCount -= skillCheckMissPenalty;
+            countDownScript.CurrentCount = Mathf.Clamp(countDownScript.CurrentCount, 0, countDownScript.MaxCountDown + 1);
+        }
+
+        // ใช้ juice ชุดเดียวกับตอนชนกำแพง (โดนโทษ)
+        PlaySound(hitWallSound);
+        if (hitWallParticles != null) hitWallParticles.Play();
     }
 
     private IEnumerator StunRoutine()

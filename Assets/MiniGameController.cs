@@ -54,6 +54,22 @@ public class MiniGameController : MonoBehaviour
     [Tooltip("Break time (seconds) after Mini Game 6 ends, same style as the other breaks.")]
     public float breakTimeAfterShuffle = 15f;
 
+    [Header("Q&A (after Mini Game 6)")]
+    [Tooltip("Drag the Canvas GameObject that holds the QAManager script here. Must start DISABLED in the scene.")]
+    public GameObject qaCanvasObject;
+    [Tooltip("Break time (seconds) after the Q&A quiz finishes, same style as the other breaks.")]
+    public float breakTimeAfterQA = 15f;
+
+    [Header("Mini Game 7 - Skill Check")]
+    [Tooltip("Drag the SkillCheckManager component here.")]
+    public SkillCheckManager skillCheckManager;
+    [Tooltip("How long (seconds) Mini Game 7 keeps re-triggering skill checks before it auto-ends.")]
+    public float miniGame7Duration = 60f;
+    [Tooltip("Break time (seconds) after Mini Game 7 ends, same style as the other breaks.")]
+    public float breakTimeAfterSkillCheck = 15f;
+
+    private bool miniGame7Active = false;
+
     private bool miniGameRunning = false;
 
     // ---------- MINI GAME 1 → 2 ----------
@@ -254,6 +270,103 @@ public class MiniGameController : MonoBehaviour
         StartCoroutine(BreakRoutine(breakTimeAfterShuffle, () => {
             Debug.Log("จบช่วงพักหลัง Mini Game 6 เรียบร้อย");
             miniGameRunning = false;
+            StartQA();
+        }));
+    }
+
+    // ---------- Q&A (AFTER MINI GAME 6) ----------
+
+    private void StartQA()
+    {
+        if (qaCanvasObject != null)
+        {
+            qaCanvasObject.SetActive(true); // QAManager.OnEnable() ทำงานเองทันที (ขึ้นคำถามข้อแรก)
+            Debug.Log("Q&A Activated");
+            StartCoroutine(WaitUntilQAFinished());
+        }
+        else
+        {
+            Debug.LogWarning("[MiniGameController] qaCanvasObject ยังไม่ได้ลากใส่ใน Inspector!");
+        }
+    }
+
+    private IEnumerator WaitUntilQAFinished()
+    {
+        // ต้องรอ 1 เฟรมก่อน กันเคสที่ SetActive(true) กับการเช็ค activeSelf
+        // อยู่ในเฟรมเดียวกันจนอ่านค่าผิดจังหวะ
+        yield return null;
+
+        // QAManager ตอบคำถามครบแล้วจะสั่ง gameObject.SetActive(false) เองใน DisappearRoutine()
+        // (ดู EndQuiz() -> DisappearRoutine() ใน QAManager.cs) - เราแค่รอจนกว่ามันจะปิดตัวเอง
+        while (qaCanvasObject != null && qaCanvasObject.activeSelf)
+        {
+            yield return null;
+        }
+
+        QAFinished();
+    }
+
+    private void QAFinished()
+    {
+        Debug.Log("Q&A Complete");
+
+        if (miniGameRunning) return;
+        miniGameRunning = true;
+        StartCoroutine(BreakRoutine(breakTimeAfterQA, () => {
+            Debug.Log("จบช่วงพักหลัง Q&A เรียบร้อย");
+            miniGameRunning = false;
+            StartMiniGame7();
+        }));
+    }
+
+    // ---------- MINI GAME 7 (SKILL CHECK) ----------
+
+    private void StartMiniGame7()
+    {
+        if (skillCheckManager != null)
+        {
+            miniGame7Active = true;
+            skillCheckManager.TriggerSkillCheck();
+            Debug.Log("Mini Game 7 (Skill Check) Activated - จะทำงาน " + miniGame7Duration + " วินาที");
+            StartCoroutine(RunMiniGame7Timer());
+        }
+        else
+        {
+            Debug.LogWarning("[MiniGameController] skillCheckManager ยังไม่ได้ลากใส่ใน Inspector!");
+        }
+    }
+
+    private IEnumerator RunMiniGame7Timer()
+    {
+        yield return new WaitForSeconds(miniGame7Duration);
+        miniGame7Active = false;
+    }
+
+    // เรียกจาก UnityEvent ของ SkillCheckManager (OnGreatSuccess / OnGoodSuccess / OnFail) ใน Inspector
+    // ผูกทั้ง 3 event มาที่ method นี้เหมือนกันหมด: ถ้ายังอยู่ในช่วง 60 วิ ก็ยิง skill check
+    // รอบใหม่ต่อทันที ถ้าหมดเวลาแล้วค่อยจบ Mini Game 7 จริงๆ
+    public void MiniGame7SkillCheckResolved()
+    {
+        if (miniGame7Active)
+        {
+            if (skillCheckManager != null) skillCheckManager.TriggerSkillCheck();
+        }
+        else
+        {
+            MiniGame7Completed();
+        }
+    }
+
+    private void MiniGame7Completed()
+    {
+        Debug.Log("Mini Game 7 (Skill Check) Complete");
+
+        if (miniGameRunning) return;
+        miniGameRunning = true;
+        StartCoroutine(BreakRoutine(breakTimeAfterSkillCheck, () => {
+            Debug.Log("จบช่วงพักหลัง Mini Game 7 เรียบร้อย");
+            miniGameRunning = false;
+            // TODO: ต่อ Mini Game 8 ตรงนี้เมื่อสคริปต์พร้อม
         }));
     }
 

@@ -70,6 +70,14 @@ public class MiniGameController : MonoBehaviour
 
     private bool miniGame7Active = false;
 
+    [Header("Mini Game 8 - Red Light Green Light")]
+    [Tooltip("Drag the GameObject holding SimpleRedLightGreenLight here. Must start DISABLED in the scene.")]
+    public GameObject redLightGreenLightObject;
+    [Tooltip("How long (seconds) Mini Game 8 stays active before it auto-ends.")]
+    public float miniGame8Duration = 60f;
+    [Tooltip("Break time (seconds) after Mini Game 8 ends, same style as the other breaks.")]
+    public float breakTimeAfterRedLight = 15f;
+
     private bool miniGameRunning = false;
 
     // ---------- MINI GAME 1 → 2 ----------
@@ -366,7 +374,48 @@ public class MiniGameController : MonoBehaviour
         StartCoroutine(BreakRoutine(breakTimeAfterSkillCheck, () => {
             Debug.Log("จบช่วงพักหลัง Mini Game 7 เรียบร้อย");
             miniGameRunning = false;
-            // TODO: ต่อ Mini Game 8 ตรงนี้เมื่อสคริปต์พร้อม
+            StartMiniGame8();
+        }));
+    }
+
+    // ---------- MINI GAME 8 (RED LIGHT GREEN LIGHT) ----------
+
+    private void StartMiniGame8()
+    {
+        if (redLightGreenLightObject != null)
+        {
+            redLightGreenLightObject.SetActive(true); // SimpleRedLightGreenLight.OnEnable() เริ่มวน LightCycle เอง
+            Debug.Log("Mini Game 8 (Red Light Green Light) Activated - จะทำงาน " + miniGame8Duration + " วินาที");
+            StartCoroutine(RunMiniGame8Timer());
+        }
+        else
+        {
+            Debug.LogWarning("[MiniGameController] redLightGreenLightObject ยังไม่ได้ลากใส่ใน Inspector!");
+        }
+    }
+
+    private IEnumerator RunMiniGame8Timer()
+    {
+        yield return new WaitForSeconds(miniGame8Duration);
+
+        MiniGame8Completed();
+    }
+
+    private void MiniGame8Completed()
+    {
+        Debug.Log("Mini Game 8 (Red Light Green Light) Complete");
+
+        if (redLightGreenLightObject != null)
+        {
+            redLightGreenLightObject.SetActive(false); // ทริกเกอร์ OnDisable() ของสคริปต์ตัวนั้น หยุด LightCycle ทันที
+        }
+
+        if (miniGameRunning) return;
+        miniGameRunning = true;
+        StartCoroutine(BreakRoutine(breakTimeAfterRedLight, () => {
+            Debug.Log("จบช่วงพักหลัง Mini Game 8 เรียบร้อย");
+            miniGameRunning = false;
+            // TODO: ต่อ Mini Game 9 ตรงนี้เมื่อสคริปต์พร้อม
         }));
     }
 

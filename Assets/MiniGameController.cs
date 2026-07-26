@@ -60,15 +60,13 @@ public class MiniGameController : MonoBehaviour
     [Tooltip("Break time (seconds) after the Q&A quiz finishes, same style as the other breaks.")]
     public float breakTimeAfterQA = 15f;
 
-    [Header("Mini Game 7 - Skill Check")]
-    [Tooltip("Drag the SkillCheckManager component here.")]
-    public SkillCheckManager skillCheckManager;
-    [Tooltip("How long (seconds) Mini Game 7 keeps re-triggering skill checks before it auto-ends.")]
+    [Header("Mini Game 7 - Push Button (PushAndCollide)")]
+    [Tooltip("How long (seconds) Mini Game 7 stays active before it auto-ends.")]
     public float miniGame7Duration = 60f;
     [Tooltip("Break time (seconds) after Mini Game 7 ends, same style as the other breaks.")]
     public float breakTimeAfterSkillCheck = 15f;
-
-    private bool miniGame7Active = false;
+    [Tooltip("Drag the 'skillcheck' GameObject(s) here (the ones holding the skill check UI/logic). Must start DISABLED in the scene; this script will SetActive(true) them when Mini Game 7 starts, and SetActive(false) them again when it ends.")]
+    public GameObject[] skillCheckObjects;
 
     [Header("Mini Game 8 - Red Light Green Light")]
     [Tooltip("Drag the GameObject holding SimpleRedLightGreenLight here. Must start DISABLED in the scene.")]
@@ -77,6 +75,16 @@ public class MiniGameController : MonoBehaviour
     public float miniGame8Duration = 60f;
     [Tooltip("Break time (seconds) after Mini Game 8 ends, same style as the other breaks.")]
     public float breakTimeAfterRedLight = 15f;
+
+    [Header("Mini Game 9")]
+    [Tooltip("Drag the Mini Game 9 GameObject here. Must start DISABLED in the scene; this script will SetActive(true) it after the break following Mini Game 8.")]
+    public GameObject miniGame9Object;
+    [Tooltip("How long (seconds) Mini Game 9 stays active before it auto-ends.")]
+    public float miniGame9Duration = 60f;
+    [Tooltip("Break time (seconds) after Mini Game 9 ends, same style as the other breaks.")]
+    public float breakTimeAfterMiniGame9 = 15f;
+    [Tooltip("Drag the GameObject holding Phase2Controller here. Right after the break following Mini Game 9 finishes, this script will call Phase2Controller.StartPhase2().")]
+    public Phase2Controller phase2Controller;
 
     private bool miniGameRunning = false;
 
@@ -327,47 +335,39 @@ public class MiniGameController : MonoBehaviour
         }));
     }
 
-    // ---------- MINI GAME 7 (SKILL CHECK) ----------
+    // ---------- MINI GAME 7 (PUSH BUTTON) ----------
 
     private void StartMiniGame7()
     {
-        if (skillCheckManager != null)
+        if (skillCheckObjects != null)
         {
-            miniGame7Active = true;
-            skillCheckManager.TriggerSkillCheck();
-            Debug.Log("Mini Game 7 (Skill Check) Activated - จะทำงาน " + miniGame7Duration + " วินาที");
-            StartCoroutine(RunMiniGame7Timer());
+            foreach (GameObject obj in skillCheckObjects)
+            {
+                if (obj != null) obj.SetActive(true);
+            }
         }
-        else
-        {
-            Debug.LogWarning("[MiniGameController] skillCheckManager ยังไม่ได้ลากใส่ใน Inspector!");
-        }
+
+        Debug.Log("Mini Game 7 (Push Button) Activated - จะทำงาน " + miniGame7Duration + " วินาที");
+        StartCoroutine(RunMiniGame7Timer());
     }
 
     private IEnumerator RunMiniGame7Timer()
     {
         yield return new WaitForSeconds(miniGame7Duration);
-        miniGame7Active = false;
-    }
-
-    // เรียกจาก UnityEvent ของ SkillCheckManager (OnGreatSuccess / OnGoodSuccess / OnFail) ใน Inspector
-    // ผูกทั้ง 3 event มาที่ method นี้เหมือนกันหมด: ถ้ายังอยู่ในช่วง 60 วิ ก็ยิง skill check
-    // รอบใหม่ต่อทันที ถ้าหมดเวลาแล้วค่อยจบ Mini Game 7 จริงๆ
-    public void MiniGame7SkillCheckResolved()
-    {
-        if (miniGame7Active)
-        {
-            if (skillCheckManager != null) skillCheckManager.TriggerSkillCheck();
-        }
-        else
-        {
-            MiniGame7Completed();
-        }
+        MiniGame7Completed();
     }
 
     private void MiniGame7Completed()
     {
-        Debug.Log("Mini Game 7 (Skill Check) Complete");
+        Debug.Log("Mini Game 7 (Push Button) Complete");
+
+        if (skillCheckObjects != null)
+        {
+            foreach (GameObject obj in skillCheckObjects)
+            {
+                if (obj != null) obj.SetActive(false);
+            }
+        }
 
         if (miniGameRunning) return;
         miniGameRunning = true;
@@ -415,7 +415,57 @@ public class MiniGameController : MonoBehaviour
         StartCoroutine(BreakRoutine(breakTimeAfterRedLight, () => {
             Debug.Log("จบช่วงพักหลัง Mini Game 8 เรียบร้อย");
             miniGameRunning = false;
-            // TODO: ต่อ Mini Game 9 ตรงนี้เมื่อสคริปต์พร้อม
+            StartMiniGame9();
+        }));
+    }
+
+    // ---------- MINI GAME 9 ----------
+
+    private void StartMiniGame9()
+    {
+        if (miniGame9Object != null)
+        {
+            miniGame9Object.SetActive(true);
+            Debug.Log("Mini Game 9 Activated - จะทำงาน " + miniGame9Duration + " วินาที");
+            StartCoroutine(RunMiniGame9Timer());
+        }
+        else
+        {
+            Debug.LogWarning("[MiniGameController] miniGame9Object ยังไม่ได้ลากใส่ใน Inspector!");
+        }
+    }
+
+    private IEnumerator RunMiniGame9Timer()
+    {
+        yield return new WaitForSeconds(miniGame9Duration);
+
+        MiniGame9Completed();
+    }
+
+    private void MiniGame9Completed()
+    {
+        Debug.Log("Mini Game 9 Complete");
+
+        if (miniGame9Object != null)
+        {
+            miniGame9Object.SetActive(false);
+        }
+
+        if (miniGameRunning) return;
+        miniGameRunning = true;
+        StartCoroutine(BreakRoutine(breakTimeAfterMiniGame9, () => {
+            Debug.Log("จบช่วงพักหลัง Mini Game 9 เรียบร้อย");
+            miniGameRunning = false;
+
+            if (phase2Controller != null)
+            {
+                Debug.Log("[MiniGameController] เริ่ม Phase 2");
+                phase2Controller.StartPhase2();
+            }
+            else
+            {
+                Debug.LogWarning("[MiniGameController] phase2Controller ยังไม่ได้ลากใส่ใน Inspector!");
+            }
         }));
     }
 

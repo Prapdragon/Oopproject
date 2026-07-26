@@ -35,6 +35,11 @@ public class CircleCountDown : MonoBehaviour
     private int clickCounter = 0;
     private bool lastButtonMovementState;
 
+    [Header("On Count Reaches Zero")]
+    [Tooltip("ลาก GameObject ที่ต้องการให้เปิด (SetActive true) ตอนที่ CurrentCount <= 0 มาใส่ตรงนี้")]
+    public GameObject objectToActivateOnZero;
+    private bool hasTriggeredZero = false;
+
     // --- UPDATED: Made public so the Shuffle Manager can pause it ---
     [HideInInspector] public Vector3 originalButtonPosition;
     [HideInInspector] public Vector3 targetPosition; 
@@ -171,6 +176,22 @@ public class CircleCountDown : MonoBehaviour
         else
         {
             CurrentCount = 0;
+        }
+
+        // ตัวเลขน้อยกว่าเท่ากับ 0 -> เปิด GameObject ที่กำหนด (แค่ครั้งแรกที่ถึง 0 เท่านั้น)
+        if (CurrentCount <= 0f && !hasTriggeredZero)
+        {
+            hasTriggeredZero = true;
+            if (objectToActivateOnZero != null)
+            {
+                objectToActivateOnZero.SetActive(true);
+            }
+        }
+        else if (CurrentCount > 0f && hasTriggeredZero)
+        {
+            // ถ้าตัวเลขกลับมามากกว่า 0 อีก (เช่นถูกกดเพิ่ม) ให้รีเซ็ต flag ไว้
+            // เผื่อ CurrentCount ตกลงไปแตะ 0 อีกครั้งในอนาคต จะ trigger ซ้ำได้
+            hasTriggeredZero = false;
         }
 
         if (CountDownDisplay != null)

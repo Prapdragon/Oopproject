@@ -10,9 +10,11 @@ public class StruggleTimerController : MonoBehaviour
     public SoundPlayer soundPlayer;
 
     [Header("Struggle Settings")]
+    public float maxDownwardForceMultiplier = 3f;
     public int requiredClicks = 5;
 
     private int currentClicks = 0;
+    private float baseDownwardForce;
     private bool wasEnabledLastFrame;
 
     private bool isRunning;
@@ -27,6 +29,7 @@ public class StruggleTimerController : MonoBehaviour
 
         if (physicsCursorScript != null)
         {
+            baseDownwardForce = physicsCursorScript.downwardForce;
             wasEnabledLastFrame = physicsCursorScript.enabled;
         }
     }
@@ -43,9 +46,8 @@ public class StruggleTimerController : MonoBehaviour
 
         if (!isRunning) return;
 
-        // NOTE: ไม่แตะ physicsCursorScript.downwardForce อีกแล้ว เพราะตอนนี้เป็น private
-        // ใน FollowMousePhysics.cs (ห้ามแก้ไฟล์นั้น) - ความยากของ struggle ตอนนี้
-        // ขึ้นกับจำนวนคลิกที่ต้องกด (requiredClicks) เท่านั้น ไม่มีการเร่ง gravity เพิ่มระหว่างเล่น
+        float progress = requiredClicks > 0 ? Mathf.Clamp01((float)currentClicks / requiredClicks) : 1f;
+        physicsCursorScript.downwardForce = Mathf.Lerp(baseDownwardForce, baseDownwardForce * maxDownwardForceMultiplier, progress);
 
         // เช็คแค่ว่ากดคลิกซ้าย + Physics Cursor กำลังแตะปุ่มอยู่ไหม
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
@@ -95,6 +97,7 @@ public class StruggleTimerController : MonoBehaviour
         struggleFinished = false;
         isRunning = false;
         currentClicks = 0;
+        baseDownwardForce = physicsCursorScript.downwardForce;
 
         if (soundPlayer != null)
             StartCoroutine(WaitForLine11ThenStart());
@@ -118,6 +121,8 @@ public class StruggleTimerController : MonoBehaviour
         isRunning = false;
 
         if (soundPlayer != null) soundPlayer.PlaySound(12);
+
+        physicsCursorScript.downwardForce = baseDownwardForce;
 
         if (normalCursorScript != null) normalCursorScript.enabled = true;
         physicsCursorScript.enabled = false;

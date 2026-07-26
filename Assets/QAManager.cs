@@ -10,6 +10,10 @@ public class QuestionData
 {
     [TextArea(2, 5)]
     public string questionText;
+
+    [Tooltip("รูปภาพประกอบคำถาม (ไม่บังคับใส่ - ถ้าไม่ใส่จะซ่อนช่องรูปไปเอง)")]
+    public Sprite questionImage;
+
     public string[] answers;
     public int correctAnswerIndex; 
     
@@ -35,6 +39,12 @@ public class QAManager : MonoBehaviour
     [Header("UI Elements")]
     public TMP_Text questionUIText;   
     public AnswerUI[] answerButtons;    
+
+    [Header("Question Image")]
+    [Tooltip("ลาก UI Image ที่จะใช้โชว์รูปคำถามมาใส่ตรงนี้ (ไม่บังคับ - ถ้าไม่ใส่ระบบรูปจะถูกข้ามไปเฉยๆ)")]
+    public Image questionImageDisplay;
+    [Tooltip("ถ้าคำถามข้อไหนไม่มีรูป จะซ่อน GameObject ของ questionImageDisplay ไปเลยหรือไม่ (ถ้าไม่ติ๊ก จะโชว์ค้างไว้แต่ sprite เป็น null)")]
+    public bool hideImageWhenNoneAssigned = true;
 
     [Header("Questions")]
     public List<QuestionData> questions;
@@ -85,6 +95,16 @@ public class QAManager : MonoBehaviour
         {
             QuestionData currentQ = questions[currentQuestionIndex];
             questionUIText.text = currentQ.questionText;
+
+            if (questionImageDisplay != null)
+            {
+                questionImageDisplay.sprite = currentQ.questionImage;
+
+                if (hideImageWhenNoneAssigned)
+                {
+                    questionImageDisplay.gameObject.SetActive(currentQ.questionImage != null);
+                }
+            }
 
             for (int i = 0; i < answerButtons.Length; i++)
             {

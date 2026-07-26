@@ -12,10 +12,10 @@ public class FollowMousePhysics : MonoBehaviour
     [Header("Heaviness Settings")]
     [Tooltip("How hard the object tries to pull towards the mouse.")]
     // [SerializeField] keeps it in the Inspector, 'private' blocks other scripts
-    [SerializeField] private float pullStrength = 50f; 
+    [SerializeField] public float pullStrength = 50f; 
     
     [Tooltip("How hard the object is constantly pulled downward.")]
-    [SerializeField] private float downwardForce = 20f; 
+    [SerializeField] public float downwardForce = 20f; 
 
     void Start()
     {

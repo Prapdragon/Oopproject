@@ -43,14 +43,14 @@ public class RhythmInputManager : MonoBehaviour
     }
 
     public void StartRhythmGame()
-{
-    successCount = 0;
-    gameCompleted = false;
-    nextBeatTime = Time.time + beatInterval;
-    isRunning = true;
+    {
+        successCount = 0;
+        gameCompleted = false;
+        nextBeatTime = Time.time + beatInterval;
+        isRunning = true;
 
-    Debug.Log("Rhythm Mini Game Started");
-}
+        Debug.Log("Rhythm Mini Game Started");
+    }
 
     private void CheckHit()
     {
@@ -74,17 +74,17 @@ public class RhythmInputManager : MonoBehaviour
     }
 
     private void CompleteMiniGame()
-{
-    if (gameCompleted) return;
-
-    gameCompleted = true;
-    isRunning = false;
-
-    Debug.Log("Gravity Cleared!");
-
-    if (struggleController != null)
     {
-        struggleController.FinishRhythmGame();
+        if (gameCompleted) return;
+
+        gameCompleted = true;
+        isRunning = false;
+
+        Debug.Log("Gravity Cleared!");
+
+        if (struggleController != null)
+        {
+            struggleController.FinishRhythmGame();
+        }
     }
-}
 }
